@@ -38,8 +38,15 @@ const withIndex = <T>(items: T[]) =>
 
 export const projects: WebProject[] = withIndex([
 	{
+		description: 'Typescript, CSS, HTML',
+		image: '/images/web-apps/Awesome-Useless-Websites.jpeg',
+		skip: false,
+		title: 'Awesome Useless Websites',
+		url: 'https://useless.atanas.info/'
+	},
+	{
 		description:
-			'Typescript, SCSS, SVG, Python, PHP, React, Django, NodeJS, WordPress, Google Cloud Platform, Jest, React Testing Library, Cypress',
+			'Typescript, SCSS, SVG, Python, PHP, React, Django, NodeJS, WordPress, Google Cloud Platform, Jest, React Testing Library',
 		image: '/images/web-apps/dmarcian-DMARC-ROI-calculator.jpeg',
 		skip: false,
 		text: 'Built in collaboration with the dmarcian team',
@@ -924,6 +931,10 @@ export const personalProjects: SubPage[] = withIndex([
 	{
 		text: 'At the Wall',
 		url: 'https://at-the-wall.atanas.info'
+	},
+	{
+		text: 'Awesome Useless Websites',
+		url: 'https://useless.atanas.info'
 	},
 	{
 		text: 'Calendar Widget',
