@@ -2,7 +2,7 @@ import type { ComponentProps, FC } from 'react';
 import { act } from 'react';
 
 import type { RenderResult } from '@testing-library/react';
-import { render, waitFor } from '@testing-library/react';
+import { render } from '@testing-library/react';
 
 import * as shared from '@scripts/shared';
 
@@ -12,7 +12,7 @@ export const test = async (Component: ComponentType): Promise<RenderResult> => {
 	let result!: RenderResult;
 
 	await act(async () => {
-		result = await waitFor(() => render(<Component />));
+		result = render(<Component />);
 	});
 
 	return result;

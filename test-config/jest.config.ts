@@ -48,6 +48,7 @@ const config: Config.InitialOptions = {
 		'@svg(.*)': '<rootDir>/src/svg/$1',
 		'@test-config(.*)': '<rootDir>/test-config/$1',
 		'@tests(.*)': '<rootDir>/tests/$1',
+		'^redis$': '<rootDir>/test-config/redis-mock.ts',
 		'swiper/css': '<rootDir>/test-config/style-mock.ts'
 	},
 	/* eslint-enable perfectionist/sort-objects */
