@@ -3918,35 +3918,35 @@
   resolved "https://registry.yarnpkg.com/@vercel/analytics/-/analytics-2.0.1.tgz#d7d7bd37af7cfbeea95db5f132ae4889f4d26407"
   integrity sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==
 
-"@vercel/cli-config@0.5.0":
-  version "0.5.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.5.0.tgz#3b8bf488fbc6d6f0f772bf67071c203cdb534a94"
-  integrity sha512-ERn+yBAmw/SpMRZnA1CAIUxG2RfA+KbQqLtN41AltXxZSyTDVHfXoZprmXrCVIEQmYdWOQ7grmfyESTAS+K7yA==
+"@vercel/cli-config@0.5.1":
+  version "0.5.1"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.5.1.tgz#e4ecc160f4cc2fbf9744414c04a35942627d0238"
+  integrity sha512-vysmbQNNeR01xcp9DMZlKJusTHAQ7H6nwTKgOgIy5u6Q8gmjkRa/cW16wYOCABnMCqtgv1p8no9bDFUphsr6hA==
   dependencies:
     xdg-app-paths "5.1.0"
     zod "^4.6.6"
 
-"@vercel/cli-exec@1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-exec/-/cli-exec-1.1.0.tgz#34a89d7e9681fcd208bcf8bf03951a89652851c8"
-  integrity sha512-g7i9LUiBddzrXTi26DzMMbqcFGsKT++2f4ju+JjCVdpMFzVQz/K2eoossmvq0Ca7KryE4hpHcSAE2vY8fWct5Q==
+"@vercel/cli-exec@2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-exec/-/cli-exec-2.0.0.tgz#1cd5299bb91ff7b4cd0ca728f1df23f85e17eb72"
+  integrity sha512-qB5O22IFMCOV5AC783P0SSIzn6+MNM8WJYkxDZP8TkAtn/sH03aJovyhRHMPk578kD8A/3RTJmCG4iSyB3JrPg==
   dependencies:
     execa "5.1.1"
 
-"@vercel/functions@3.12.3":
-  version "3.12.3"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.12.3.tgz#2c40ce36e17beda73fce79d4049d204e2d370cbd"
-  integrity sha512-+Q1UhjXCws+1tAUas/2272FlV67Lkpc//EZN/COUHEqT632ks0rBOad9RpNLPigEIh9+20QTHbXYL0V4cYteUw==
+"@vercel/functions@4.0.0":
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-4.0.0.tgz#759ca199a02769bb0239c067eb07076756488480"
+  integrity sha512-83eeOMVx2yL9fPUzQljXuqYsU+tOwbfbyhFk1CsYL2Uq7L/oDgUz9IuHsrQtOoin+rkxdF4kSwkZaISPR8BQkg==
   dependencies:
-    "@vercel/oidc" "5.1.0"
+    "@vercel/oidc" "6.0.0"
 
-"@vercel/oidc@5.1.0":
-  version "5.1.0"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.1.0.tgz#2398ba72bf57118b06d8a3fa0ae068c1ca5ff7d4"
-  integrity sha512-u7jSyOM33gBbBtkEqJ5zt3Nwgzb9g1tupcHiWCYO4D9UugJKS/H6y2xnZoeWJAS5kWMXy6cwOJlfi0bvTgwLtA==
+"@vercel/oidc@6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-6.0.0.tgz#30429da157a38affe967a24ffc56838e796bf70d"
+  integrity sha512-xO3ya5a7JiX5YxKbt36U1l5tEEvAEqTLjz6xwpugo17EBEU3lStln3BUG1+RYVIbGWgpS96nGLM+XGdAfcnDLw==
   dependencies:
-    "@vercel/cli-config" "0.5.0"
-    "@vercel/cli-exec" "1.1.0"
+    "@vercel/cli-config" "0.5.1"
+    "@vercel/cli-exec" "2.0.0"
 
 "@vercel/speed-insights@2.1.1":
   version "2.1.1"
