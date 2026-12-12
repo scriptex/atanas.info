@@ -2,7 +2,8 @@ import withSerwistInit from '@serwist/next';
 
 const withSerwist = withSerwistInit({
 	swSrc: 'src/sw.ts',
-	swDest: 'public/sw.js'
+	swDest: 'public/sw.js',
+	globPublicPatterns: ['favicon.ico', 'fonts/*.woff2', 'houdini/*.js', 'manifest.json', 'sprite.svg']
 });
 
 export default withSerwist({
