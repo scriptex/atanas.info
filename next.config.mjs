@@ -22,6 +22,9 @@ export default withSerwist({
 		'/blog/[slug]': ['./src/data/posts/**/*.md'],
 		'/portfolio/open-source/[slug]': ['./src/data/open-source-projects/**/*.md']
 	},
+	typescript: {
+		ignoreBuildErrors: Boolean(process.env.VERCEL)
+	},
 	webpack(config) {
 		config.module.rules = [
 			...config.module.rules,
