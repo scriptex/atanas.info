@@ -17,6 +17,7 @@ jobs:
               run: |
                   node -v
                   yarn
+                  yarn tsc
                   yarn prettier
                   yarn lint
                   yarn build

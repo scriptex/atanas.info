@@ -2,6 +2,11 @@ name: 'Deploy'
 
 on:
     workflow_dispatch:
+        inputs:
+            production:
+                description: 'Deploy to production (only applies to master; other branches always get a preview)'
+                type: boolean
+                default: true
 
 jobs:
     deploy:
@@ -15,4 +20,4 @@ jobs:
                   vercel-org-id: ${{ secrets.VERCEL_ORG_ID}}
                   vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID}}
                   vercel-project-name: atanas-info
-                  vercel-args: '--confirm --prod --force'
+                  vercel-args: ${{ (inputs.production && github.ref_name == 'master') && '--confirm --prod --force' || '--confirm' }}

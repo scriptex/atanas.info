@@ -2,13 +2,14 @@ import type { FC, Ref, RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 import type { Asset } from 'contentful';
 
 import { getData, queryGithub } from '@lib/mongodb';
 
-import { Button, GithubSkyline, Layout, Loader, Section, StatsEntry, StatsError, Title } from '@components';
+import { Button, Layout, Loader, Section, StatsEntry, StatsError, Title } from '@components';
 
 import type { GithubSkylineData } from '@scripts/cms';
 import { getFundingFromCMS, getGithubSkylineFromCMS, getPartnersFromCMS } from '@scripts/cms';
@@ -18,6 +19,11 @@ import { addTitles, sectionStatsProps } from '@scripts/stats';
 import type { GithubInsights, GithubProfileData, GithubRepository, GithubStatsPageData } from '@scripts/types';
 
 import { Routes } from '@data/routes';
+
+const GithubSkyline = dynamic(() => import('@src/components/github-skyline'), {
+	loading: () => <Loader />,
+	ssr: false
+});
 
 const extractGithubData = ({
 	general,
