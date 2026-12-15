@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
+import { inspect } from 'node:util';
 
 import { v2 as cloudinary } from 'cloudinary';
 import { config as dotenvConfig } from 'dotenv';
@@ -21,10 +22,10 @@ cloudinary.config({
 
 const IMAGES_ROOT = join(process.cwd(), 'public', 'images');
 
-// Records the md5 of every image already uploaded, keyed by Cloudinary public_id, so each
-// run only uploads files that are new or whose contents changed. Committed to the repo so
-// the state is shared across machines and CI. Pass --force to re-upload everything (e.g.
-// after assets were deleted from Cloudinary).
+// Records the content hash of every image already uploaded, keyed by Cloudinary public_id,
+// so each run only uploads files that are new or whose contents changed. Committed to the
+// repo so the state is shared across machines and CI. Pass --force to re-upload everything
+// (e.g. after assets were deleted from Cloudinary).
 const MANIFEST_PATH = join(process.cwd(), 'bin', 'cloudinary-manifest.json');
 const force = process.argv.includes('--force');
 
@@ -58,24 +59,19 @@ const errorMessage = (error: unknown): string => {
 		if (typeof candidate.error?.message === 'string') {
 			return candidate.error.message;
 		}
-
-		try {
-			return JSON.stringify(error);
-		} catch {
-			return String(error);
-		}
 	}
 
-	return String(error);
+	// inspect() renders objects (and circular ones) readably instead of "[object Object]".
+	return inspect(error);
 };
 
 const toPublicId = (file: string): string => {
-	const rel = relative(IMAGES_ROOT, file).replace(/\\/g, '/');
+	const rel = relative(IMAGES_ROOT, file).replaceAll('\\', '/');
 
 	return `${CLOUDINARY_FOLDER}/${rel.replace(/\.[^.]+$/, '')}`;
 };
 
-const md5 = (file: string): string => createHash('md5').update(readFileSync(file)).digest('hex');
+const fileHash = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex');
 
 const loadManifest = (): Manifest => {
 	if (!existsSync(MANIFEST_PATH)) {
@@ -91,7 +87,7 @@ const loadManifest = (): Manifest => {
 	}
 };
 
-(async () => {
+const main = async (): Promise<void> => {
 	const manifest = loadManifest();
 	const files = CLOUDINARY_FOLDERS.flatMap(folder => walk(join(IMAGES_ROOT, folder)));
 
@@ -100,7 +96,7 @@ const loadManifest = (): Manifest => {
 
 	for (const file of files) {
 		const publicId = toPublicId(file);
-		const hash = md5(file);
+		const hash = fileHash(file);
 
 		if (!force && manifest[publicId] === hash) {
 			skipped += 1;
@@ -125,7 +121,14 @@ const loadManifest = (): Manifest => {
 		}
 	}
 
-	writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, Object.keys(manifest).sort(), '\t')}\n`);
+	const sortedKeys = Object.keys(manifest).sort((a, b) => a.localeCompare(b));
+
+	writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, sortedKeys, '\t')}\n`);
 
 	log(`atanas.info: Done. ${uploaded} uploaded, ${skipped} unchanged (of ${files.length}).`);
-})();
+};
+
+main().catch((error: unknown) => {
+	log(`atanas.info: Upload failed: ${errorMessage(error)}`);
+	process.exitCode = 1;
+});
