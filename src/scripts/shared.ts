@@ -19,6 +19,22 @@ export type PaginationData<T> = {
 // in every page, which keeps ISR-cached pages small.
 export const spriteHref = (id: string): string => `/sprite.svg#${id}`;
 
+export const CLOUDINARY_FOLDER = 'atanas-info';
+
+// Image folders hosted on Cloudinary to keep them off Vercel
+export const CLOUDINARY_FOLDERS = ['web-apps', 'automotive-apps', 'mobile-apps', 'unsplash'];
+
+export const cloudinaryUrl = (path: string): string => {
+	const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+	const match = /^\/images\/([^/]+)\/(.+)\.[a-z0-9]+$/i.exec(path);
+
+	if (!cloud || !match || !CLOUDINARY_FOLDERS.includes(match[1])) {
+		return path;
+	}
+
+	return `https://res.cloudinary.com/${cloud}/image/upload/f_auto,q_auto/${CLOUDINARY_FOLDER}/${match[1]}/${match[2]}`;
+};
+
 export const formatDate = (date: number | string, formatter = 'dd MMM yyyy'): string => {
 	if (!date) {
 		return '';

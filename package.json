@@ -32,6 +32,7 @@
 		"screenshots": "ts-node ./screenshots/index.ts",
 		"fetch-music": "ts-node ./bin/fetch-music.ts",
 		"fetch-projects": "ts-node ./bin/fetch-projects.ts",
+		"upload-images": "ts-node ./bin/upload-images.ts",
 		"tsc": "tsc --noEmit",
 		"houdini": "tsc -p ./tsconfig-houdini.json",
 		"next:dev": "open http://localhost:1234 && next dev -p 1234 --webpack",
