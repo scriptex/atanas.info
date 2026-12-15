@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { ExternalLink, Loader, SectionNav } from '@components';
 
-import { usePagination } from '@scripts/shared';
+import { cloudinaryUrl, usePagination } from '@scripts/shared';
 
 import type { SubPage } from '@data/projects';
 import type { Routes } from '@data/routes';
@@ -24,7 +24,7 @@ type Props<T extends boolean> = T extends true ? SectionGridProps & PaginationPr
 
 const getCommonProps = (img: string) => ({
 	className: 'c-article-link fullsize-background',
-	style: { backgroundImage: `url(${img})` }
+	style: { backgroundImage: `url(${cloudinaryUrl(img)})` }
 });
 
 export const SectionGrid = <T extends boolean = false>({

@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 import { ExternalLink, Loader } from '@components';
 
-import { composeClassName } from '@scripts/shared';
+import { cloudinaryUrl, composeClassName } from '@scripts/shared';
 
 import type { ExtendedProject } from '@data/projects';
 
@@ -61,7 +61,7 @@ export const PortfolioSliders: FC<Readonly<Props>> = ({ className, data, folder,
 								alt={`${app.title} screenshot ${j + 1}`}
 								height={app.imageHeight}
 								loading="lazy"
-								src={`/images/${folder}/${img}`}
+								src={cloudinaryUrl(`/images/${folder}/${img}`)}
 								width={app.imageWidth}
 							/>
 						</div>

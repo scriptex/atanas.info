@@ -9,7 +9,7 @@ import { getData, queryScreenshots } from '@lib/mongodb';
 import { ExternalLink, Icon, Layout, Loader, Section, SectionNav, Title } from '@components';
 
 import { getFundingFromCMS, getPartnersFromCMS } from '@scripts/cms';
-import { composeClassName, useCurrentPageParam, useNetworkState, usePagination } from '@scripts/shared';
+import { cloudinaryUrl, composeClassName, useCurrentPageParam, useNetworkState, usePagination } from '@scripts/shared';
 import type { PortfolioWebAppsPageData } from '@scripts/types';
 
 import { portfolioSectionProps } from '@data/pages';
@@ -53,7 +53,7 @@ export const PortfolioWebApps: FC<Readonly<InferGetStaticPropsType<typeof getSta
 									alt={project.title}
 									height="1000"
 									loading="lazy"
-									src={project.image}
+									src={cloudinaryUrl(project.image)}
 									width="1280"
 								/>
 							) : (
