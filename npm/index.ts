@@ -69,6 +69,7 @@ const names = [
 	'svg-symbol-sprite',
 	'svg64',
 	'svgo-add-viewbox',
+	'svgo-bimi',
 	'svgo-viewbox',
 	'touchsweep',
 	'typed-usa-states',
