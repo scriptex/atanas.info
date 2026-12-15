@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { LastFMImage, LastFMUserResponse } from 'lastfm-node-client';
 
 import type { Query } from '@lib/mongodb';
-import clientPromise, { queryGithub, queryGitlab, queryLastFM, queryNPM } from '@lib/mongodb';
+import clientPromise, { queryGithub, queryGitlab, queryLastFM, queryListenBrainz, queryNPM } from '@lib/mongodb';
 
 import { log } from '@scripts/shared';
 
@@ -30,7 +30,7 @@ export type LastFMInsights = {
 	weeklyAlbumChart: LastFMAlbum[];
 };
 
-export type InsightsType = 'Github' | 'Gitlab' | 'LastFM' | 'NPM';
+export type InsightsType = 'Github' | 'Gitlab' | 'LastFM' | 'ListenBrainz' | 'NPM';
 
 export const asyncForEach = async <T, R>(
 	array: T[],
@@ -80,6 +80,8 @@ export const getQuery = (type: InsightsType): Query => {
 			return queryNPM;
 		case 'LastFM':
 			return queryLastFM;
+		case 'ListenBrainz':
+			return queryListenBrainz;
 		default:
 			return {};
 	}

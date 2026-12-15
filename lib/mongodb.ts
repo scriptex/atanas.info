@@ -56,6 +56,7 @@ export const queryMusic: Query = { name: 'atanas-info-music' };
 export const queryGithub: Query = { name: 'atanas-info-github' };
 export const queryGitlab: Query = { name: 'atanas-info-gitlab' };
 export const queryLastFM: Query = { name: 'atanas-info-last-fm' };
+export const queryListenBrainz: Query = { name: 'atanas-info-listenbrainz' };
 export const queryCloudinary: Query = { name: 'atanas-info-cloudinary' };
 export const queryScreenshots: Query = { name: 'atanas-info-screenshots' };
 
