@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { LastFMInsights } from '@insights/utils';
+import type { ListenBrainzInsights } from '@insights/listenbrainz';
 
 import type { WebProject } from '@data/projects';
 import type { ForceNode } from '@data/skills-list';
@@ -192,7 +192,7 @@ export type SlidesPageData = SharedPageProps & {
 };
 
 export type SocialPageData = SharedPageProps & {
-	data: LastFMInsights;
+	data: ListenBrainzInsights;
 };
 
 export type TimelinePageData = SharedPageProps & {

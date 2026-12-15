@@ -3,11 +3,11 @@ import type { FC } from 'react';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import Script from 'next/script';
 
-import { getData, queryLastFM } from '@lib/mongodb';
+import { getData, queryListenBrainz } from '@lib/mongodb';
 
-import type { LastFMInsights } from '@insights/utils';
+import type { ListenBrainzInsights } from '@insights/listenbrainz';
 
-import { Animation, Icon, Layout, Lines, LinkedInBadge, Section, SocialMusic, Title } from '@components';
+import { Animation, Icon, Layout, Lines, LinkedInBadge, Section, SocialListenBrainz, Title } from '@components';
 
 import { getFundingFromCMS, getPartnersFromCMS } from '@scripts/cms';
 import { useNetworkState } from '@scripts/shared';
@@ -73,7 +73,7 @@ export const Social: FC<Readonly<InferGetStaticPropsType<typeof getStaticProps>>
 
 				<div className="elfsight-app-6509195d-9c2d-4028-aad0-bfe6cc2c0676" />
 
-				{online && <SocialMusic data={data} />}
+				{online && <SocialListenBrainz data={data} />}
 			</Section>
 		</Layout>
 	);
@@ -81,7 +81,7 @@ export const Social: FC<Readonly<InferGetStaticPropsType<typeof getStaticProps>>
 
 export const getStaticProps: GetStaticProps<SocialPageData> = async () => ({
 	props: {
-		data: (await getData('Insights', queryLastFM)).props.data as LastFMInsights,
+		data: (await getData('Insights', queryListenBrainz)).props.data as ListenBrainzInsights,
 		funding: await getFundingFromCMS(),
 		partners: await getPartnersFromCMS()
 	},

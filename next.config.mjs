@@ -12,7 +12,8 @@ export default withSerwist({
 			{ hostname: 'res.cloudinary.com' },
 			{ hostname: 'images.ctfassets.net' },
 			{ hostname: 'media.licdn.com' },
-			{ hostname: 'lastfm.freetls.fastly.net' }
+			{ hostname: 'lastfm.freetls.fastly.net' },
+			{ hostname: 'coverartarchive.org' }
 		],
 		unoptimized: true
 	},

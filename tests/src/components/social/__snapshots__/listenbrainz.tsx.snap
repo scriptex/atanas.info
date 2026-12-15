@@ -1,0 +1,327 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`SocialListenBrainz component Should render the SocialListenBrainz component 1`] = `
+<DocumentFragment>
+  <header
+    class="c-section__header"
+  >
+    <h2>
+      <a
+        href="https://listenbrainz.org/user/scriptex/"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        ListenBrainz
+        <svg
+          class="c-svg-external-link"
+        >
+          <use
+            href="/sprite.svg#svg-external-link"
+          />
+        </svg>
+      </a>
+       statistics
+      <small>
+        Updated at Mock date UTC
+      </small>
+    </h2>
+  </header>
+  <div
+    class="c-section--stats"
+  >
+    <div
+      class="c-section__entry c-section__entry--no-background"
+    >
+      <div
+        class="o-shell"
+      >
+        <ul
+          class="c-section__list"
+        >
+          <li>
+            <span>
+              ListenBrainz username:
+            </span>
+            <strong>
+              scriptex
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total plays:
+            </span>
+            <strong>
+              12345
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total artists:
+            </span>
+            <strong>
+              1234
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total releases:
+            </span>
+            <strong>
+              1000
+            </strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div
+    class="c-section__entry"
+  >
+    <div
+      class="o-shell"
+    >
+      <div
+        class="o-grid"
+      >
+        <div
+          class="o-grid__item xs-12"
+        >
+          <h3>
+            Top albums for last week:
+          </h3>
+          <div
+            class="carousel"
+          >
+            <div
+              class="carousel__container"
+              style="transform: translateZ(857390066042756900px) rotateY(0deg);"
+            >
+              <div
+                class="carousel__slide"
+                style="opacity: 1; transform: rotateY(0deg) translateZ(-857390066042756900px);"
+              >
+                <img
+                  alt="Test weekly album"
+                  data-nimg="1"
+                  decoding="async"
+                  height="300"
+                  loading="lazy"
+                  src="/_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F11111111-1111-1111-1111-111111111111%2F2-250.jpg&w=640&q=75"
+                  srcset="/_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F11111111-1111-1111-1111-111111111111%2F2-250.jpg&w=384&q=75 1x, /_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F11111111-1111-1111-1111-111111111111%2F2-250.jpg&w=640&q=75 2x"
+                  style="color: transparent;"
+                  width="300"
+                />
+                <div
+                  class="carousel__slide-overlay"
+                >
+                  <strong>
+                    Test weekly album
+                  </strong>
+                  <span>
+                    Test Artist
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="carousel__controls"
+          >
+            <button
+              class="carousel__control carousel__control--prev"
+            >
+              Previous
+            </button>
+            <button
+              class="carousel__control carousel__control--next"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+        <div
+          class="o-grid__item xs-12"
+        >
+          <h3>
+            Top albums for last month:
+          </h3>
+          <div
+            class="carousel"
+          >
+            <div
+              class="carousel__container"
+              style="transform: translateZ(857390066042756900px) rotateY(0deg);"
+            >
+              <div
+                class="carousel__slide"
+                style="opacity: 1; transform: rotateY(0deg) translateZ(-857390066042756900px);"
+              >
+                <img
+                  alt="Test monthly album"
+                  data-nimg="1"
+                  decoding="async"
+                  height="300"
+                  loading="lazy"
+                  src="/_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F00000000-0000-0000-0000-000000000000%2F1-250.jpg&w=640&q=75"
+                  srcset="/_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F00000000-0000-0000-0000-000000000000%2F1-250.jpg&w=384&q=75 1x, /_next/image?url=https%3A%2F%2Fcoverartarchive.org%2Frelease%2F00000000-0000-0000-0000-000000000000%2F1-250.jpg&w=640&q=75 2x"
+                  style="color: transparent;"
+                  width="300"
+                />
+                <div
+                  class="carousel__slide-overlay"
+                >
+                  <strong>
+                    Test monthly album
+                  </strong>
+                  <span>
+                    Test Artist
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="carousel__controls"
+          >
+            <button
+              class="carousel__control carousel__control--prev"
+            >
+              Previous
+            </button>
+            <button
+              class="carousel__control carousel__control--next"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+        <div
+          class="o-grid__item xs-12 c-recent-tracks"
+        >
+          <h3>
+            Recent tracks:
+          </h3>
+          <p
+            class="c-recent-tracks__empty"
+          >
+            No recent tracks to show.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`SocialListenBrainz component Should render the SocialListenBrainz component 2`] = `
+<DocumentFragment>
+  <header
+    class="c-section__header"
+  >
+    <h2>
+      <a
+        href="https://listenbrainz.org/user/scriptex/"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        ListenBrainz
+        <svg
+          class="c-svg-external-link"
+        >
+          <use
+            href="/sprite.svg#svg-external-link"
+          />
+        </svg>
+      </a>
+       statistics
+      <small>
+        Updated at Mock date UTC
+      </small>
+    </h2>
+  </header>
+  <div
+    class="c-section--stats"
+  >
+    <div
+      class="c-section__entry c-section__entry--no-background"
+    >
+      <div
+        class="o-shell"
+      >
+        <ul
+          class="c-section__list"
+        >
+          <li>
+            <span>
+              ListenBrainz username:
+            </span>
+            <strong>
+              scriptex
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total plays:
+            </span>
+            <strong>
+              12345
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total artists:
+            </span>
+            <strong>
+              1234
+            </strong>
+          </li>
+          <li>
+            <span>
+              Total releases:
+            </span>
+            <strong>
+              1000
+            </strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div
+    class="c-section__entry"
+  >
+    <div
+      class="o-shell"
+    >
+      <div
+        class="o-grid"
+      >
+        <div
+          class="o-grid__item xs-12 c-recent-tracks"
+        >
+          <h3>
+            Recent tracks:
+          </h3>
+          <p
+            class="c-recent-tracks__empty"
+          >
+            No recent tracks to show.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`SocialListenBrainz component Should render the SocialListenBrainz component 3`] = `<DocumentFragment />`;
+
+exports[`SocialListenBrainz component Should render the SocialListenBrainz component 4`] = `<DocumentFragment />`;
+
+exports[`SocialListenBrainz component Should unmount the SocialListenBrainz component 1`] = `<DocumentFragment />`;
+
+exports[`SocialListenBrainz component Should unmount the SocialListenBrainz component 2`] = `<DocumentFragment />`;
+
+exports[`SocialListenBrainz component Should unmount the SocialListenBrainz component 3`] = `<DocumentFragment />`;
+
+exports[`SocialListenBrainz component Should unmount the SocialListenBrainz component 4`] = `<DocumentFragment />`;

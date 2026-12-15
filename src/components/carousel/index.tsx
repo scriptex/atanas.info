@@ -68,7 +68,9 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 
 		const getSlideStyle = useCallback(
 			(index: number): CSSProperties => {
-				const style: CSSProperties = {};
+				const style: CSSProperties = {
+					background: 'url(images/icons/splash.png) no-repeat 50% 50% / cover'
+				};
 
 				if (index < len) {
 					const cellAngle = theta * index;
@@ -143,7 +145,7 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 								}}
 								style={getSlideStyle(index)}
 							>
-								<Image alt={item.alt ?? ''} height={300} src={item.image} width={300} />
+								{item.image && <Image alt={item.alt ?? ''} height={300} src={item.image} width={300} />}
 
 								<div className={getClassName('__slide-overlay')}>{item.content}</div>
 							</div>
