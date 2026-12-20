@@ -15,9 +15,9 @@ export type PaginationData<T> = {
 	menu: Project[] | undefined;
 };
 
-// The sprite is served as a static file (public/sprite.svg) instead of being inlined
-// in every page, which keeps ISR-cached pages small.
-export const spriteHref = (id: string): string => `/sprite.svg#${id}`;
+export const INLINE_SPRITE_ICONS = new Set(['svg-parcel', 'svg-posthtml', 'svg-vuepress']);
+
+export const spriteHref = (id: string): string => (INLINE_SPRITE_ICONS.has(id) ? `#${id}` : `/sprite.svg#${id}`);
 
 export const CLOUDINARY_FOLDER = 'atanas-info';
 
