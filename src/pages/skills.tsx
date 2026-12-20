@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 
@@ -9,13 +9,26 @@ import { getFundingFromCMS, getPartnersFromCMS } from '@scripts/cms';
 import { composeClassName } from '@scripts/shared';
 import type { SkillsPageData } from '@scripts/types';
 
+import { inlineSprite } from '@data/inline-sprite';
 import type { ForceNode } from '@data/skills-list';
 import { skills } from '@data/skills-list';
 
 export const Skills: FC<InferGetStaticPropsType<typeof getStaticProps>> = ({ funding, partners }) => {
+	const spriteRef = useRef<HTMLDivElement>(null);
+
 	const [showTable, setShowTable] = useState(false);
 
 	useEffect(() => {
+		const host = spriteRef.current;
+
+		if (host && !host.hasChildNodes()) {
+			const parsed = new DOMParser().parseFromString(inlineSprite, 'image/svg+xml');
+
+			if (parsed.documentElement.nodeName.toLowerCase() === 'svg') {
+				host.appendChild(document.importNode(parsed.documentElement, true));
+			}
+		}
+
 		import('@scripts/force')
 			.then(({ renderForceDirectedGraph }) => renderForceDirectedGraph('skills-graph', skills, 'skills'))
 			.catch(console.error);
@@ -32,6 +45,8 @@ export const Skills: FC<InferGetStaticPropsType<typeof getStaticProps>> = ({ fun
 	return (
 		<Layout funding={funding} partners={partners}>
 			<Title text="Skills" />
+
+			<div aria-hidden="true" ref={spriteRef} />
 
 			<Section
 				actions={
