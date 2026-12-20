@@ -5,6 +5,7 @@ import { log } from '@scripts/shared';
 import { getGithubInsights } from './github';
 import { getGitlabInsights } from './gitlab';
 import { getLastFMInsights } from './last-fm';
+import { getListenBrainzInsights } from './listenbrainz';
 
 export const run = async (): Promise<void> => {
 	await getGithubInsights();
@@ -16,6 +17,10 @@ export const run = async (): Promise<void> => {
 	log('-----');
 
 	await getLastFMInsights();
+
+	log('-----');
+
+	await getListenBrainzInsights();
 };
 
 if (!process.env.JEST_WORKER_ID) {

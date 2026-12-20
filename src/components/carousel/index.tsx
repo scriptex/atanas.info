@@ -4,7 +4,6 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import Image from 'next/image';
 
 import TouchSweep from 'touchsweep';
-import { v4 as uuid } from 'uuid';
 
 export type CarouselItem = Readonly<{
 	alt?: string;
@@ -49,12 +48,21 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 	) => {
 		const data: DecoratedCarouselItem[] = useMemo(
 			() =>
-				items.map(item => ({
-					...item,
-					...((item as unknown as DecoratedCarouselItem).id
-						? ({} as unknown as DecoratedCarouselItem)
-						: { id: uuid() })
-				})),
+				items.map((item, index) => {
+					const existingId = (item as unknown as DecoratedCarouselItem).id;
+
+					// Derive a stable, content-based id instead of a random uuid. Parents that
+					// poll (recent tracks, album stats) pass a freshly built items array on every
+					// render; a random id here changed the React key each time, remounting every
+					// slide and forcing next/image to re-download each cover — the visible
+					// "refresh"/flicker and the occasional cover that never finished loading.
+					const signature = `${item.alt ?? ''}|${item.image}`;
+
+					return {
+						...item,
+						id: existingId ?? (item.alt || item.image ? signature : `carousel-${index}`)
+					};
+				}),
 			[items]
 		);
 
@@ -68,7 +76,9 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 
 		const getSlideStyle = useCallback(
 			(index: number): CSSProperties => {
-				const style: CSSProperties = {};
+				const style: CSSProperties = {
+					background: 'url(images/icons/splash.png) no-repeat 50% 50% / cover'
+				};
 
 				if (index < len) {
 					const cellAngle = theta * index;
@@ -143,7 +153,15 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 								}}
 								style={getSlideStyle(index)}
 							>
-								<Image alt={item.alt ?? ''} height={300} src={item.image} width={300} />
+								{item.image && (
+									<Image
+										alt={item.alt ?? ''}
+										height={300}
+										loading="eager"
+										src={item.image}
+										width={300}
+									/>
+								)}
 
 								<div className={getClassName('__slide-overlay')}>{item.content}</div>
 							</div>
