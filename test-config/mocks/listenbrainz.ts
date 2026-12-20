@@ -17,6 +17,7 @@ export const listenBrainzInsights: ListenBrainzInsights = {
 			name: 'Test weekly album'
 		}
 	],
+	totalAlbums: 1100,
 	totalArtists: 1234,
 	totalReleases: 1000,
 	updated: 1675168164186,

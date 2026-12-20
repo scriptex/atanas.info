@@ -20,6 +20,7 @@ export type ListenBrainzInsights = Readonly<{
 	listenCount: null | number;
 	topAlbumsMonth: ListenBrainzAlbum[];
 	topAlbumsWeek: ListenBrainzAlbum[];
+	totalAlbums: null | number;
 	totalArtists: null | number;
 	totalReleases: null | number;
 	updated: number;
@@ -52,14 +53,39 @@ type ReleaseGroupsResponse = Readonly<{
 	};
 }>;
 
-// ListenBrainz asks clients to make at most one call per second, so build-time
-// requests are spaced out. This runs rarely (during the insights pipeline), so
-// the extra wait is irrelevant.
+// Count stats expose a per-range total alongside the ranked list. The widest range
+// that has been computed is preferred: `all_time` and `year` return 204 for a freshly
+// linked account, so today this falls through to `month`, then silently upgrades to the
+// wider ranges once ListenBrainz computes them — no code change needed at that point.
+const RANGE_FALLBACK = ['all_time', 'year', 'month'] as const;
+
+type StatEntity = 'artists' | 'release-groups' | 'releases';
+type StatTotalField = 'total_artist_count' | 'total_release_count' | 'total_release_group_count';
+
+// ListenBrainz asks clients to make at most one call per second. Every request is
+// therefore spaced from the previous one, no matter how many the range fallback makes.
+// The pipeline runs rarely, so the extra wait is irrelevant. `resetRateLimit` clears the
+// spacing at the start of a run so the first call fires immediately.
+const REQUEST_DELAY = 1100;
+let lastRequestAt = 0;
+
 const delay = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
+
+const resetRateLimit = (): void => {
+	lastRequestAt = 0;
+};
 
 // Public reads need no token. 204 means the stat has not been computed yet
 // (new account / freshly linked services), so it is treated as "no data".
 const request = async <T>(path: string): Promise<null | T> => {
+	const elapsed = Date.now() - lastRequestAt;
+
+	if (lastRequestAt !== 0 && elapsed < REQUEST_DELAY) {
+		await delay(REQUEST_DELAY - elapsed);
+	}
+
+	lastRequestAt = Date.now();
+
 	const response = await fetch(`${API}${path}`, { headers: { 'User-Agent': USER_AGENT } });
 
 	if (response.status === 204) {
@@ -95,45 +121,43 @@ const getListenCount = async (): Promise<null | number> => {
 	return data?.payload?.count ?? null;
 };
 
-const getTotalArtists = async (): Promise<null | number> => {
-	const data = await request<{ payload?: { total_artist_count?: number } }>(
-		`/stats/user/${USER}/artists?range=all_time&count=1`
-	);
+// Returns the first per-range total that ListenBrainz has computed, preferring the
+// widest range (see RANGE_FALLBACK). `null` only when every range is still 204.
+const getStatTotal = async (entity: StatEntity, field: StatTotalField): Promise<null | number> => {
+	for (const range of RANGE_FALLBACK) {
+		const data = await request<{ payload?: Partial<Record<StatTotalField, number>> }>(
+			`/stats/user/${USER}/${entity}?range=${range}&count=1`
+		);
 
-	return data?.payload?.total_artist_count ?? null;
-};
+		const count = data?.payload?.[field];
 
-const getTotalReleases = async (): Promise<null | number> => {
-	const data = await request<{ payload?: { total_release_count?: number } }>(
-		`/stats/user/${USER}/releases?range=all_time&count=1`
-	);
+		if (typeof count === 'number') {
+			return count;
+		}
+	}
 
-	return data?.payload?.total_release_count ?? null;
+	return null;
 };
 
 export const getListenBrainzInsights = async (): Promise<ListenBrainzInsights> => {
 	log('atanas.info: Getting insights data from ListenBrainz...');
 
+	resetRateLimit();
+
 	try {
 		const topAlbumsWeek = await getTopAlbums('week');
-		await delay(1100);
-
 		const topAlbumsMonth = await getTopAlbums('month');
-		await delay(1100);
-
 		const listenCount = await getListenCount();
-		await delay(1100);
-
-		const totalArtists = await getTotalArtists();
-		await delay(1100);
-
-		const totalReleases = await getTotalReleases();
+		const totalArtists = await getStatTotal('artists', 'total_artist_count');
+		const totalReleases = await getStatTotal('releases', 'total_release_count');
+		const totalAlbums = await getStatTotal('release-groups', 'total_release_group_count');
 
 		const result: ListenBrainzInsights = {
 			error: false,
 			listenCount,
 			topAlbumsMonth,
 			topAlbumsWeek,
+			totalAlbums,
 			totalArtists,
 			totalReleases,
 			updated: new Date().getTime(),
@@ -151,6 +175,7 @@ export const getListenBrainzInsights = async (): Promise<ListenBrainzInsights> =
 			listenCount: null,
 			topAlbumsMonth: [],
 			topAlbumsWeek: [],
+			totalAlbums: null,
 			totalArtists: null,
 			totalReleases: null,
 			updated: new Date().getTime(),

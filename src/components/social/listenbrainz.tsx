@@ -108,7 +108,8 @@ export const SocialListenBrainz: FC<Readonly<{ data: ListenBrainzInsights }>> = 
 		return null;
 	}
 
-	const { listenCount, topAlbumsMonth, topAlbumsWeek, totalArtists, totalReleases, updated, username } = data;
+	const { listenCount, topAlbumsMonth, topAlbumsWeek, totalAlbums, totalArtists, totalReleases, updated, username } =
+		data;
 	const topAlbumsMonthLength = topAlbumsMonth?.length ?? 0;
 	const topAlbumsWeekLength = topAlbumsWeek?.length ?? 0;
 	const hasNoData = topAlbumsMonthLength + topAlbumsWeekLength === 0 && listenCount == null;
@@ -121,6 +122,7 @@ export const SocialListenBrainz: FC<Readonly<{ data: ListenBrainzInsights }>> = 
 		{ title: 'ListenBrainz username', value: username },
 		{ title: 'Total plays', value: listenCount },
 		{ title: 'Total artists', value: totalArtists },
+		{ title: 'Total albums', value: totalAlbums },
 		{ title: 'Total releases', value: totalReleases }
 	]
 		.filter(entry => entry.value != null && entry.value !== '')
