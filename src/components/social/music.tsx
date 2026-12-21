@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { UTCDate } from '@date-fns/utc';
 import { formatDistance } from 'date-fns/formatDistance';
 import type { LastFMRecentTrack, LastFMRecentTracksResponse } from 'lastfm-node-client';
-import useInterval from 'use-interval';
 
 import type { LastFMAlbum, LastFMInsights } from '@insights/utils';
 
@@ -57,17 +56,11 @@ const toCarouselItems = (data: LastFMRecentTrack[]) =>
 			[]
 		);
 
-const POLL_INTERVAL = 60000;
-
 const fetchRecentTracks = (
 	setData: (data: CarouselItem[]) => void,
 	setError: (value: boolean) => void,
 	setLoading: (value: boolean) => void
 ) => {
-	if (typeof document !== 'undefined' && document.hidden) {
-		return;
-	}
-
 	setLoading(true);
 
 	fetch('/api/last-fm')
@@ -97,22 +90,8 @@ export const SocialMusic: FC<Readonly<{ data: LastFMInsights }>> = ({ data }) =>
 	const [recentTracksError, setRecentTracksError] = useState(false);
 	const [recentTracksLoading, setRecentTracksLoading] = useState(false);
 
-	useInterval(
-		() => fetchRecentTracks(setRecentTracks, setRecentTracksError, setRecentTracksLoading),
-		POLL_INTERVAL,
-		true
-	);
-
 	useEffect(() => {
-		const onVisibilityChange = () => {
-			if (!document.hidden) {
-				fetchRecentTracks(setRecentTracks, setRecentTracksError, setRecentTracksLoading);
-			}
-		};
-
-		document.addEventListener('visibilitychange', onVisibilityChange);
-
-		return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+		fetchRecentTracks(setRecentTracks, setRecentTracksError, setRecentTracksLoading);
 	}, []);
 
 	return error || hasNoData ? null : (
