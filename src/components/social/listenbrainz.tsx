@@ -1,9 +1,8 @@
 import type { FC } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { UTCDate } from '@date-fns/utc';
 import { formatDistance } from 'date-fns/formatDistance';
-import useInterval from 'use-interval';
 
 import type {
 	ListenBrainzAlbum,
@@ -102,7 +101,9 @@ export const SocialListenBrainz: FC<Readonly<{ data: ListenBrainzInsights }>> = 
 	const [recentTracksError, setRecentTracksError] = useState(false);
 	const [recentTracksLoading, setRecentTracksLoading] = useState(false);
 
-	useInterval(() => fetchRecentListens(setRecentTracks, setRecentTracksError, setRecentTracksLoading), 30000, true);
+	useEffect(() => {
+		fetchRecentListens(setRecentTracks, setRecentTracksError, setRecentTracksLoading);
+	}, []);
 
 	if (!data || data.error) {
 		return null;

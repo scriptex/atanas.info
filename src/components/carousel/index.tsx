@@ -159,6 +159,7 @@ export const Carousel: FC<CarouselProps> = forwardRef(
 										height={300}
 										loading="eager"
 										src={item.image}
+										unoptimized
 										width={300}
 									/>
 								)}

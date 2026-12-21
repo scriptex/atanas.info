@@ -98,6 +98,13 @@ Disallow: /
 User-agent: Omgilibot
 Disallow: /
 
+# Parallel Web Systems' crawler — indexes content to feed its commercial web APIs
+# (data resale), no search/AI-answer benefit. Honors robots.txt; the Vercel WAF
+# rule is the enforcement layer since it is a "verified" bot that bypasses the
+# Challenge and AI-Deny firewall rules.
+User-agent: ShapBot
+Disallow: /
+
 # Everyone else: allowed, but keep crawlers out of API routes and slow them down.
 User-agent: *
 Allow: /
