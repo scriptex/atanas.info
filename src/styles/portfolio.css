@@ -64,7 +64,7 @@
 				@mixin centered;
 				opacity: 0;
 				z-index: 3;
-				background-color: color-mod(var(--color-secondary) a(70%));
+				background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 				transition: opacity var(--timing) var(--easing);
 			}
 
@@ -231,7 +231,7 @@
 @media (--hover) {
 	.c-section--portfolio .c-section__body a {
 		&:hover {
-			box-shadow: 0 0 4.75rem color-mod(var(--color-primary) a(30%));
+			box-shadow: 0 0 4.75rem color-mix(in srgb, var(--color-primary) 30%, transparent);
 			background-size: 110% auto;
 		}
 
@@ -342,7 +342,7 @@
 		}
 
 		& .c-section__body a::before {
-			background-color: color-mod(var(--color-primary) a(70%));
+			background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 		}
 	}
 
@@ -410,7 +410,7 @@
 
 .ReactModal__Overlay {
 	padding: calc(var(--gap) * 2);
-	background-color: color-mod(var(--color-secondary) a(80%)) !important;
+	background-color: color-mix(in srgb, var(--color-secondary) 80%, transparent) !important;
 }
 
 .ReactModal__Content {

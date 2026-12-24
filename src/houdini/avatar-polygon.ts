@@ -10,8 +10,8 @@ registerPaint(
 			{ height, width }: Record<string, number>,
 			properties: Map<string, string>
 		): void {
-			const steps: number = parseInt(properties.get('--avatar-sides')!, 10);
-			const rotate: number = parseInt(properties.get('--avatar-angle')!, 10);
+			const steps: number = Number.parseInt(properties.get('--avatar-sides')!, 10);
+			const rotate: number = Number.parseInt(properties.get('--avatar-angle')!, 10);
 			const radius: number = Math.min(width, height) / 2;
 			const center: Record<string, number> = {
 				x: width / 2,

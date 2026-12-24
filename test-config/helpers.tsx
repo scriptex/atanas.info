@@ -13,6 +13,8 @@ export const test = async (Component: ComponentType): Promise<RenderResult> => {
 
 	await act(async () => {
 		result = render(<Component />);
+
+		await Promise.resolve();
 	});
 
 	return result;

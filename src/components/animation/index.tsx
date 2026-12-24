@@ -35,7 +35,7 @@ export const Animation: FC<Readonly<Props>> = ({ className, data: animationData,
 					...options
 				});
 			}
-		})();
+		})().catch(console.error);
 
 		return () => {
 			lottieInstance.current?.destroy();

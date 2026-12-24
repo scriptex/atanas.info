@@ -184,5 +184,8 @@ if (!process.env.JEST_WORKER_ID) {
 	(async () => {
 		await run();
 		process.exit();
-	})();
+	})().catch((error: unknown) => {
+		console.error(error);
+		process.exit(1);
+	});
 }

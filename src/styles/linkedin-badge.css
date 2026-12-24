@@ -12,7 +12,7 @@
 		content: '';
 		@mixin centered;
 		z-index: 1;
-		background-color: color-mod(var(--color-secondary) a(70%));
+		background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 		border-radius: 0.25rem;
 	}
 
@@ -41,7 +41,7 @@
 }
 
 .theme-light .linkedin-badge::before {
-	background-color: color-mod(var(--color-primary) a(70%));
+	background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 }
 
 @media (--hover) {

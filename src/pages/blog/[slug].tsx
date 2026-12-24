@@ -48,7 +48,7 @@ export const getStaticProps: GetStaticProps<BlogPostPageData<typeof getPostBySlu
 });
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const getStaticPaths: GetStaticPaths = async ({ defaultLocale, locales }) => {
+export const getStaticPaths: GetStaticPaths = ({ defaultLocale, locales }) => {
 	const posts = getAllPosts('src/data/posts', ['slug']);
 
 	return {

@@ -16,7 +16,7 @@ jobs:
                   node-version: lts/*
             - name: Build
               run: |
-                  yarn
+                  yarn --frozen-lockfile
                   yarn insights
                   yarn npm-stats
               env:

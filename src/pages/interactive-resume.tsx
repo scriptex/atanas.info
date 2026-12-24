@@ -71,13 +71,15 @@ export const InteractiveResume: FC<InferGetStaticPropsType<typeof getStaticProps
 	const online = useNetworkState();
 
 	useEffect(() => {
-		import('@codersrank/summary/codersrank-summary.min');
-		import('@codersrank/activity/codersrank-activity.min');
-		import('@codersrank/timeline/codersrank-timeline.min');
-		import('@codersrank/education/codersrank-education.min');
-		import('@codersrank/portfolio/codersrank-portfolio.min');
-		import('@codersrank/skills-chart/codersrank-skills-chart.min');
-		import('@codersrank/work-experience/codersrank-work-experience.min');
+		Promise.all([
+			import('@codersrank/summary/codersrank-summary.min'),
+			import('@codersrank/activity/codersrank-activity.min'),
+			import('@codersrank/timeline/codersrank-timeline.min'),
+			import('@codersrank/education/codersrank-education.min'),
+			import('@codersrank/portfolio/codersrank-portfolio.min'),
+			import('@codersrank/skills-chart/codersrank-skills-chart.min'),
+			import('@codersrank/work-experience/codersrank-work-experience.min')
+		]).catch(console.error);
 	}, []);
 
 	return (

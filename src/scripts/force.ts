@@ -74,8 +74,8 @@ export const renderForceDirectedGraph = (id: string, items: ForceNode[], type: F
 
 	renderSkills({
 		links: range(0, all).map(() => ({
-			source: ~~randomUniform(all)(),
-			target: ~~randomUniform(all)()
+			source: Math.trunc(randomUniform(all)()),
+			target: Math.trunc(randomUniform(all)())
 		})) as unknown as Link<LinkedNode>[],
 		nodes: items.map(item => ({
 			r: type === 'skills' ? 30 : 100,

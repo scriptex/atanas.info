@@ -6,7 +6,7 @@
 	left: 0;
 	z-index: 30;
 	padding: 1rem;
-	background-color: color-mod(var(--color-secondary) a(70%));
+	background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 
 	& a {
 		color: var(--color-primary);
@@ -57,7 +57,7 @@
 
 .theme-light {
 	& .c-header {
-		background-color: color-mod(var(--color-primary) a(70%));
+		background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 	}
 
 	& .c-theme-switcher .moon {

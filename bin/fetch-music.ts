@@ -29,4 +29,7 @@ import { music as tracks } from '@data/music';
 	log('atanas.info: Successfully saved tracks metadata in MongoDB.');
 
 	process.exit();
-})();
+})().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

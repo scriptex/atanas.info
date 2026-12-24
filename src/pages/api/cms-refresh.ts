@@ -39,7 +39,11 @@ const getAllPaths = async (): Promise<string[]> => {
 const getRequestedPaths = (req: NextApiRequest): string[] => {
 	const { path } = req.query;
 
-	return Array.isArray(path) ? path : path ? [path] : [];
+	if (Array.isArray(path)) {
+		return path;
+	}
+
+	return path ? [path] : [];
 };
 
 const revalidatePaths = async (

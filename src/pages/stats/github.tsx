@@ -100,7 +100,7 @@ const registerMutationObserver = (element: HTMLDivElement | null): MutationObser
 
 						item.setAttribute('title', title);
 
-						tooltip.parentNode?.removeChild(tooltip);
+						tooltip.remove();
 					}
 				}
 
@@ -123,7 +123,7 @@ const GithubCalendar: FC<Props> = ({ data, error, loading }: Props) => {
 		import('gitlab-calendar')
 			.then(({ GitlabCalendar }) => {
 				if (calendarPlaceholder.current && !!data.days) {
-					new GitlabCalendar(
+					return new GitlabCalendar(
 						calendarPlaceholder.current,
 						data.days.reduce(
 							(result, item) => ({
@@ -143,6 +143,8 @@ const GithubCalendar: FC<Props> = ({ data, error, loading }: Props) => {
 						}
 					);
 				}
+
+				return null;
 			})
 			.catch(console.error);
 	}, [data.days]);
@@ -287,7 +289,7 @@ export const GithubStats: FC<Readonly<InferGetStaticPropsType<typeof getStaticPr
 
 						<div className="c-section__entry">
 							<small className="c-section__stamp">
-								Last updated: {formatDate(updated ?? new Date().getTime(), 'dd MMM yyyy HH:mm:ss')} UTC
+								Last updated: {updated === null ? '—' : formatDate(updated, 'dd MMM yyyy HH:mm:ss')} UTC
 							</small>
 
 							<div className="o-shell" ref={calendarRef}>

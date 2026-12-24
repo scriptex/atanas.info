@@ -18,10 +18,10 @@ registerPaint(
 			{ height, width }: Record<string, number>,
 			props: Map<string, string>
 		): void {
-			const tileWidth = parseInt(props.get(`--${paintNameParallelOwOw}-tile-width`)!, 10);
-			const probability = parseFloat(props.get(`--${paintNameParallelOwOw}-probability`)!);
+			const tileWidth = Number.parseInt(props.get(`--${paintNameParallelOwOw}-tile-width`)!, 10);
+			const probability = Number.parseFloat(props.get(`--${paintNameParallelOwOw}-probability`)!);
 			const strokeColor = props.get(`--${paintNameParallelOwOw}-stroke-color`);
-			const strokeWeight = parseFloat(props.get(`--${paintNameParallelOwOw}-stroke-weight`)!);
+			const strokeWeight = Number.parseFloat(props.get(`--${paintNameParallelOwOw}-stroke-weight`)!);
 
 			const baseColors: string[] = props
 				.get(`--${paintNameParallelOwOw}-base-colors`)!

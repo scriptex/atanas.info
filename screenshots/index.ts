@@ -118,14 +118,14 @@ async function createScreenshots(allPages: WebProject[]): Promise<void> {
 			log(`atanas.info: ${page.title} does not have a valid URL.`);
 		} else {
 			try {
-				const result = await createScreenshot(page.url, page.title.replace(/\s/g, '-'));
+				const result = await createScreenshot(page.url, page.title.replaceAll(/\s/g, '-'));
 
 				if (result) {
 					newProjects = newProjects.map((project: WebProject) => {
 						if (project.title === page.title) {
 							return {
 								...project,
-								image: result.secure_url.replace(/^(.*)(\/v\d*)(.*)$/, '$1$3')
+								image: result.secure_url.replace(/\/v\d+(?=\/)/, '')
 							};
 						}
 
@@ -160,4 +160,7 @@ async function createScreenshots(allPages: WebProject[]): Promise<void> {
 
 (async () => {
 	await createScreenshots(projects);
-})();
+})().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

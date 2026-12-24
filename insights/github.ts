@@ -79,7 +79,7 @@ export const getGithubInsights = async (): Promise<GithubInsights> => {
 			error: false,
 			general,
 			repositories,
-			updated: new Date().getTime()
+			updated: Date.now()
 		};
 
 		await saveInsights(result, 'Github');
@@ -93,7 +93,7 @@ export const getGithubInsights = async (): Promise<GithubInsights> => {
 			error: true,
 			general: null,
 			repositories: null,
-			updated: new Date().getTime()
+			updated: Date.now()
 		};
 
 		await saveInsights(result, 'Github');

@@ -22,7 +22,7 @@
 	max-width: 100%;
 	flex: 0 0 100%;
 	padding: 2rem;
-	background-color: color-mod(var(--color-primary) a(30%));
+	background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
 
 	&:not(:last-child) {
 		margin-bottom: 1rem;
@@ -66,9 +66,9 @@
 
 	& codersrank-activity {
 		--bg-color-0: #fff;
-		--bg-color-1: color-mod(var(--color-action) a(25%));
-		--bg-color-2: color-mod(var(--color-action) a(50%));
-		--bg-color-3: color-mod(var(--color-action) a(75%));
+		--bg-color-1: color-mix(in srgb, var(--color-action) 25%, transparent);
+		--bg-color-2: color-mix(in srgb, var(--color-action) 50%, transparent);
+		--bg-color-3: color-mix(in srgb, var(--color-action) 75%, transparent);
 		--bg-color-4: var(--color-action);
 	}
 
@@ -115,7 +115,7 @@
 }
 
 .theme-light .c-interactive-resume__widget {
-	background-color: color-mod(var(--color-secondary) a(7%));
+	background-color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
 
 	& h3 {
 		color: var(--color-secondary);

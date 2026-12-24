@@ -14,6 +14,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import nextPlugin from '@next/eslint-plugin-next';
 import perfectionist from 'eslint-plugin-perfectionist';
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
+import unicorn from 'eslint-plugin-unicorn';
 
 import prettierExtends from 'eslint-config-prettier';
 
@@ -47,6 +48,7 @@ export default [
 			jest,
 			react,
 			perfectionist,
+			unicorn,
 			'react-hooks': fixupPluginRules(reactHooks),
 			'@next/next': nextPlugin,
 			'@typescript-eslint': fixupPluginRules(typescriptEslint)
@@ -173,7 +175,19 @@ export default [
 			],
 			'@typescript-eslint/ban-ts-comment': 'off',
 			'@typescript-eslint/no-explicit-any': 'off',
-			'@typescript-eslint/consistent-type-imports': 'error'
+			'@typescript-eslint/consistent-type-imports': 'error',
+			'unicorn/prefer-number-properties': 'error',
+			'unicorn/prefer-date-now': 'error',
+			'unicorn/prefer-string-replace-all': 'error',
+			'unicorn/prefer-node-protocol': 'error',
+			'unicorn/prefer-math-trunc': 'error',
+			'unicorn/prefer-dom-node-remove': 'error',
+			'unicorn/prefer-array-index-of': 'error',
+			'unicorn/prefer-array-some': 'error',
+			'unicorn/prefer-string-raw': 'error',
+			'unicorn/prefer-math-min-max': 'error',
+			'unicorn/new-for-builtins': 'error',
+			'unicorn/no-typeof-undefined': 'error'
 		}
 	}
 ];

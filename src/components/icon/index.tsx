@@ -11,7 +11,7 @@ type Props = {
 };
 
 export const Icon: FC<Readonly<Props>> = ({ className, fill, height, name, width }: Props) => (
-	<svg className={className} height={height} width={width}>
+	<svg aria-hidden="true" className={className} height={height} width={width}>
 		<use fill={fill} href={spriteHref(name)} />
 	</svg>
 );

@@ -52,8 +52,8 @@ window.matchMedia = window.matchMedia || (() => ({
 }));
 
 window.crypto = {
-	...require('crypto'),
-	getRandomValues: (buffer: Buffer) => require('crypto').randomFillSync(buffer)
+	...require('node:crypto'),
+	getRandomValues: (buffer: Buffer) => require('node:crypto').randomFillSync(buffer)
 };
 
 window.scrollTo = jest.fn();

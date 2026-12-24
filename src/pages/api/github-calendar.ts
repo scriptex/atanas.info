@@ -62,7 +62,7 @@ export default async function handler(_: NextApiRequest, res: NextApiResponse): 
 					...item.contributionDays.map((day: any) => ({
 						count: day.contributionCount,
 						date: day.date,
-						level: levels.findIndex(item => item === day.contributionLevel) + 1
+						level: levels.indexOf(day.contributionLevel) + 1
 					}))
 				],
 				[]

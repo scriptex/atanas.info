@@ -3,7 +3,7 @@ const paintNameBytemare = 'bytemare';
 registerPaint(
 	paintNameBytemare,
 	class {
-		private radians: number;
+		private readonly radians: number;
 
 		constructor() {
 			this.radians = (Math.PI / 180) * 45;
@@ -23,9 +23,9 @@ registerPaint(
 			{ height, width }: Record<string, number>,
 			props: Map<string, string>
 		): void {
-			const gap = parseInt(props.get(`--${paintNameBytemare}-gap`)!);
-			const tileSize = parseInt(props.get(`--${paintNameBytemare}-tile-size`)!);
-			const probability = parseFloat(props.get(`--${paintNameBytemare}-probability`)!);
+			const gap = Number.parseInt(props.get(`--${paintNameBytemare}-gap`)!);
+			const tileSize = Number.parseInt(props.get(`--${paintNameBytemare}-tile-size`)!);
+			const probability = Number.parseFloat(props.get(`--${paintNameBytemare}-probability`)!);
 
 			const colors = props
 				.get(`--${paintNameBytemare}-colors`)!

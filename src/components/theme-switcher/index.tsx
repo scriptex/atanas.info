@@ -18,7 +18,7 @@ export const ThemeSwitcher: FC = () => (
 		type="button"
 		unstyled
 	>
-		<svg height={144} viewBox="0 0 189 144" width={189} xmlns="http://www.w3.org/2000/svg">
+		<svg aria-hidden="true" height={144} viewBox="0 0 189 144" width={189} xmlns="http://www.w3.org/2000/svg">
 			<g fill="none" transform="translate(3.576 .35)">
 				<Moon />
 				<Sun />

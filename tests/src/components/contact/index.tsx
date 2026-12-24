@@ -41,7 +41,7 @@ it('Tests Contact submission', async () => {
 
 	mockFetch({ error: 'Something went wrong!' });
 
-	await act(async () => form.submit());
+	await act(() => form.submit());
 
 	expect(mockSubmit).toHaveBeenCalled();
 
@@ -49,7 +49,7 @@ it('Tests Contact submission', async () => {
 
 	mockFetch({ success: true });
 
-	await act(async () => form.submit());
+	await act(() => form.submit());
 
 	expect(mockSubmit).toHaveBeenCalled();
 

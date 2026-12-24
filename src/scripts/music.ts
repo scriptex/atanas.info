@@ -103,29 +103,26 @@ export const music = (container: HTMLDivElement): MusicFunctions => {
 	background();
 
 	class Circle {
-		private i: number;
+		private i = 0;
 		private p = 0;
 		private x = 0;
 		private y = 0;
-		private xR: number;
-		private yR: number;
+		private readonly xR: number;
+		private readonly yR: number;
 		private xC = 0;
 		private yC = 0;
-		private index: number;
+		private readonly index: number;
 		private rgb = '';
 		private rgbArray: number[] = [];
 		private cachedValue = 0;
 
-		public value: number;
+		public value = 0;
 
 		constructor(index: number) {
 			this.index = index;
 
 			this.xR = Math.random();
 			this.yR = Math.random();
-
-			this.i = 0;
-			this.value = 0;
 		}
 
 		public update(): void {

@@ -9,31 +9,41 @@ import type { LastFMAlbum, LastFMInsights } from '@insights/utils';
 
 // Keep a copy of Carousel in `/components` until I figure out why the imported version breaks with React 19
 import type { CarouselItem } from '@components';
-import { Carousel, ExternalLink, Loader, StatsEntry } from '@components';
+import { ExternalLink, StatsEntry } from '@components';
 
 import { formatDate } from '@scripts/shared';
 
-import { filteredData } from './utils';
+import {
+	albumsToCarouselItems,
+	dedupeByAlt,
+	fetchRecentItems,
+	renderRecentTracks,
+	SocialAlbumCarousel
+} from './shared';
 
-type Props = {
-	condition: boolean;
-	data: LastFMAlbum[];
-	period: 'month' | 'week';
+const toAlbumItems = (data: LastFMAlbum[]): CarouselItem[] =>
+	albumsToCarouselItems(
+		data,
+		album => album?.images?.[2]?.['#text'],
+		album => album?.name,
+		album => album?.artist
+	);
+
+const renderPlayStatus = (item: LastFMRecentTrack) => {
+	if (item['@attr']?.nowplaying) {
+		return <strong>Now playing</strong>;
+	}
+
+	if (item.date?.uts) {
+		return <strong>{formatDistance(new UTCDate(), new UTCDate(Number(item.date.uts) * 1000))} ago</strong>;
+	}
+
+	return null;
 };
 
-const SocialMusicCarousel: FC<Readonly<Props>> = ({ condition, data, period }: Props) =>
-	condition ? (
-		<div className="o-grid__item xs-12">
-			<h3>Top albums for last {period}:</h3>
-
-			<Carousel items={filteredData(data)} />
-		</div>
-	) : null;
-
-const toCarouselItems = (data: LastFMRecentTrack[]) =>
-	data
-		.slice(0, 30)
-		.map(item => ({
+const toCarouselItems = (data: LastFMRecentTrack[]): CarouselItem[] =>
+	dedupeByAlt(
+		data.slice(0, 30).map(item => ({
 			alt: `${item.artist['#text']} - ${item.name}`,
 			content: (
 				<>
@@ -41,44 +51,25 @@ const toCarouselItems = (data: LastFMRecentTrack[]) =>
 						{item.artist['#text']} - {item.name}
 					</span>
 
-					{item['@attr']?.nowplaying ? (
-						<strong>Now playing</strong>
-					) : item.date?.uts ? (
-						<strong>{formatDistance(new UTCDate(), new UTCDate(Number(item.date.uts) * 1000))} ago</strong>
-					) : null}
+					{renderPlayStatus(item)}
 				</>
 			),
 			image: item.image.at(-1)?.['#text'] ?? ''
 		}))
-		.reduce(
-			(result: CarouselItem[], item: CarouselItem) =>
-				result.find(el => el.alt === item.alt) ? result : [...result, item],
-			[]
-		);
+	);
 
 const fetchRecentTracks = (
 	setData: (data: CarouselItem[]) => void,
 	setError: (value: boolean) => void,
 	setLoading: (value: boolean) => void
-) => {
-	setLoading(true);
-
-	fetch('/api/last-fm')
-		.then(r => r.json())
-		.then((r: LastFMRecentTracksResponse) => {
-			const hasError = 'error' in r;
-
-			setError(hasError);
-
-			if (!r.recenttracks?.track?.length) {
-				setData([]);
-			} else {
-				setData(hasError ? [] : toCarouselItems(r.recenttracks.track));
-			}
-		})
-		.catch(() => setError(true))
-		.finally(() => setLoading(false));
-};
+) =>
+	fetchRecentItems<LastFMRecentTracksResponse>(
+		'/api/last-fm',
+		response => ('error' in response ? null : toCarouselItems(response.recenttracks?.track ?? [])),
+		setData,
+		setError,
+		setLoading
+	);
 
 export const SocialMusic: FC<Readonly<{ data: LastFMInsights }>> = ({ data }) => {
 	const { error, info, topAlbums, updated, weeklyAlbumChart } = data;
@@ -126,29 +117,22 @@ export const SocialMusic: FC<Readonly<{ data: LastFMInsights }>> = ({ data }) =>
 			<div className="c-section__entry">
 				<div className="o-shell">
 					<div className="o-grid">
-						<SocialMusicCarousel
+						<SocialAlbumCarousel
 							condition={weeklyAlbumChartLength > 0}
-							data={weeklyAlbumChart}
+							items={toAlbumItems(weeklyAlbumChart)}
 							period="week"
 						/>
 
-						<SocialMusicCarousel condition={topAlbumsLength > 0} data={topAlbums} period="month" />
+						<SocialAlbumCarousel
+							condition={topAlbumsLength > 0}
+							items={toAlbumItems(topAlbums)}
+							period="month"
+						/>
 
 						<div className="o-grid__item xs-12 c-recent-tracks">
 							<h3>Recent tracks:</h3>
 
-							{recentTracksLoading && recentTracks.length === 0 ? (
-								<Loader />
-							) : recentTracksError ? (
-								<p className="c-recent-tracks__error">Error fetching recent tracks.</p>
-							) : recentTracks.length === 0 ? (
-								<p className="c-recent-tracks__empty">No recent tracks to show.</p>
-							) : (
-								<>
-									<Carousel items={recentTracks} />
-									{recentTracksLoading && <Loader />}
-								</>
-							)}
+							{renderRecentTracks(recentTracksLoading, recentTracksError, recentTracks)}
 						</div>
 					</div>
 				</div>

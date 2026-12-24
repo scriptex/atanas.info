@@ -142,7 +142,7 @@
 	padding: 1rem;
 	margin: 0;
 	list-style: none outside none;
-	background-color: color-mod(var(--color-primary) a(70%));
+	background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 	border-radius: 1rem;
 
 	& img,
@@ -160,7 +160,7 @@
 		@mixin flex-row nowrap, center, center;
 		padding: 0.0625rem;
 		margin-right: 1rem;
-		background-color: color-mod(var(--color-secondary) a(30%));
+		background-color: color-mix(in srgb, var(--color-secondary) 30%, transparent);
 		border-radius: 50%;
 
 		& svg {
@@ -251,6 +251,6 @@
 
 	& .c-skill {
 		color: var(--color-primary);
-		background-color: color-mod(var(--color-secondary) a(7%));
+		background-color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
 	}
 }

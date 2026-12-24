@@ -50,7 +50,7 @@ export const getLastFMInsights = async (): Promise<LastFMInsights> => {
 				images: item.image,
 				name: item.name
 			})),
-			updated: new Date().getTime(),
+			updated: Date.now(),
 			weeklyAlbumChart: weeklyAlbumChart.map((item: LastFMWeeklyAlbumResponse) => ({
 				artist: item.artist['#text'],
 				images: item.apiDetails.album.image,
@@ -68,7 +68,7 @@ export const getLastFMInsights = async (): Promise<LastFMInsights> => {
 			error: true,
 			info: null,
 			topAlbums: [],
-			updated: new Date().getTime(),
+			updated: Date.now(),
 			weeklyAlbumChart: []
 		};
 

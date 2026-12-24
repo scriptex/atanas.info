@@ -22,7 +22,7 @@
 		bottom: 0;
 		left: 0;
 		z-index: 1;
-		background-color: color-mod(var(--color-secondary) a(70%));
+		background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 	}
 
 	& .c-nav__inner {

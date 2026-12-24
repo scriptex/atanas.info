@@ -52,7 +52,7 @@ registerPaint(
 							.split(',')
 							.map((color: string) => color.trim());
 					} else {
-						return parseInt(props.get(prop)!.toString());
+						return Number.parseInt(props.get(prop)!.toString());
 					}
 				}
 			);

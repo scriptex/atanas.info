@@ -42,7 +42,7 @@ it('Should test the Funding lifecycle', async () => {
 		fireEvent.click(container.querySelector('.c-funding__crypto')!);
 	});
 
-	await act(async () => jest.runOnlyPendingTimers());
+	await act(() => jest.runOnlyPendingTimers());
 
 	expect(asFragment()).toMatchSnapshot();
 

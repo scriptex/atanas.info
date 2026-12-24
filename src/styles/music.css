@@ -161,7 +161,7 @@
 	overflow-x: hidden;
 	overflow-y: auto;
 	-webkit-overflow-scrolling: touch;
-	background-color: color-mod(var(--color-secondary) a(70%));
+	background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 	transition: all var(--timing) var(--easing);
 
 	& button {
@@ -179,7 +179,9 @@
 		background: transparent;
 		border-radius: 50%;
 		box-shadow: none;
-		transition: all 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+		transition:
+			color 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045),
+			background-color 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045);
 
 		&.active {
 			color: var(--color-secondary);
@@ -263,6 +265,6 @@
 	}
 
 	& .c-music__tracks {
-		background-color: color-mod(var(--color-primary) a(70%));
+		background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 	}
 }
