@@ -13,39 +13,25 @@ import type {
 
 // Keep a copy of Carousel in `/components` until I figure out why the imported version breaks with React 19
 import type { CarouselItem } from '@components';
-import { Carousel, ExternalLink, Loader, StatsEntry } from '@components';
+import { ExternalLink, StatsEntry } from '@components';
 
 import { formatDate } from '@scripts/shared';
 
-type CarouselProps = {
-	condition: boolean;
-	data: ListenBrainzAlbum[];
-	period: 'month' | 'week';
-};
+import {
+	albumsToCarouselItems,
+	dedupeByAlt,
+	fetchRecentItems,
+	renderRecentTracks,
+	SocialAlbumCarousel
+} from './shared';
 
-const filteredAlbums = (data: ListenBrainzAlbum[]): CarouselItem[] =>
-	data
-		.filter((album: ListenBrainzAlbum) => !!album?.image)
-		.map((album: ListenBrainzAlbum) => ({
-			alt: album.name,
-			content: (
-				<>
-					<strong>{album.name}</strong>
-
-					<span>{album.artist}</span>
-				</>
-			),
-			image: album.image
-		}));
-
-const ListenBrainzCarousel: FC<Readonly<CarouselProps>> = ({ condition, data, period }: CarouselProps) =>
-	condition ? (
-		<div className="o-grid__item xs-12">
-			<h3>Top albums for last {period}:</h3>
-
-			<Carousel items={filteredAlbums(data)} />
-		</div>
-	) : null;
+const toAlbumItems = (data?: ListenBrainzAlbum[]): CarouselItem[] =>
+	albumsToCarouselItems(
+		data ?? [],
+		album => album?.image,
+		album => album.name,
+		album => album.artist
+	);
 
 const renderListenStatus = (item: ListenBrainzListen) => {
 	if (item.nowPlaying) {
@@ -59,31 +45,9 @@ const renderListenStatus = (item: ListenBrainzListen) => {
 	return null;
 };
 
-const renderRecentTracks = (loading: boolean, error: boolean, tracks: CarouselItem[]) => {
-	if (loading && tracks.length === 0) {
-		return <Loader />;
-	}
-
-	if (error) {
-		return <p className="c-recent-tracks__error">Error fetching recent tracks.</p>;
-	}
-
-	if (tracks.length === 0) {
-		return <p className="c-recent-tracks__empty">No recent tracks to show.</p>;
-	}
-
-	return (
-		<>
-			<Carousel items={tracks} />
-
-			{loading && <Loader />}
-		</>
-	);
-};
-
 const toCarouselItems = (data: ListenBrainzListen[]): CarouselItem[] =>
-	data
-		.map((item: ListenBrainzListen) => ({
+	dedupeByAlt(
+		data.map((item: ListenBrainzListen) => ({
 			alt: `${item.artist} - ${item.name}`,
 			content: (
 				<>
@@ -96,35 +60,20 @@ const toCarouselItems = (data: ListenBrainzListen[]): CarouselItem[] =>
 			),
 			image: item.image
 		}))
-		.reduce(
-			(result: CarouselItem[], item: CarouselItem) =>
-				result.some(el => el.alt === item.alt) ? result : [...result, item],
-			[]
-		);
+	);
 
 const fetchRecentListens = (
 	setData: (data: CarouselItem[]) => void,
 	setError: (value: boolean) => void,
 	setLoading: (value: boolean) => void
-) => {
-	setLoading(true);
-
-	fetch('/api/listens')
-		.then(r => r.json())
-		.then((r: ListenBrainzListensResponse) => {
-			const hasError = !!r.error;
-
-			setError(hasError);
-
-			if (!r.listens?.length) {
-				setData([]);
-			} else {
-				setData(hasError ? [] : toCarouselItems(r.listens));
-			}
-		})
-		.catch(() => setError(true))
-		.finally(() => setLoading(false));
-};
+) =>
+	fetchRecentItems<ListenBrainzListensResponse>(
+		'/api/listens',
+		response => (response.error ? null : toCarouselItems(response.listens ?? [])),
+		setData,
+		setError,
+		setLoading
+	);
 
 export const SocialListenBrainz: FC<Readonly<{ data: ListenBrainzInsights }>> = ({ data }) => {
 	const [recentTracks, setRecentTracks] = useState<CarouselItem[]>([]);
@@ -178,11 +127,15 @@ export const SocialListenBrainz: FC<Readonly<{ data: ListenBrainzInsights }>> = 
 			<div className="c-section__entry">
 				<div className="o-shell">
 					<div className="o-grid">
-						<ListenBrainzCarousel condition={topAlbumsWeekLength > 0} data={topAlbumsWeek} period="week" />
+						<SocialAlbumCarousel
+							condition={topAlbumsWeekLength > 0}
+							items={toAlbumItems(topAlbumsWeek)}
+							period="week"
+						/>
 
-						<ListenBrainzCarousel
+						<SocialAlbumCarousel
 							condition={topAlbumsMonthLength > 0}
-							data={topAlbumsMonth}
+							items={toAlbumItems(topAlbumsMonth)}
 							period="month"
 						/>
 
