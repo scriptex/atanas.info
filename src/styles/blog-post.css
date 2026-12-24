@@ -113,7 +113,7 @@
 
 	& blockquote {
 		padding: 0.5rem 0 0.5rem 1rem;
-		border-left: 0.25rem solid color-mod(var(--color-primary) a(30%));
+		border-left: 0.25rem solid color-mix(in srgb, var(--color-primary) 30%, transparent);
 		margin: 0 0 1rem;
 
 		& :last-child {
@@ -186,5 +186,5 @@
 }
 
 .theme-light .c-blog-post {
-	background-color: color-mod(var(--color-secondary) a(7%));
+	background-color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
 }

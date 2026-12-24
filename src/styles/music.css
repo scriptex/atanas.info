@@ -161,7 +161,7 @@
 	overflow-x: hidden;
 	overflow-y: auto;
 	-webkit-overflow-scrolling: touch;
-	background-color: color-mod(var(--color-secondary) a(70%));
+	background-color: color-mix(in srgb, var(--color-secondary) 70%, transparent);
 	transition: all var(--timing) var(--easing);
 
 	& button {
@@ -263,6 +263,6 @@
 	}
 
 	& .c-music__tracks {
-		background-color: color-mod(var(--color-primary) a(70%));
+		background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
 	}
 }

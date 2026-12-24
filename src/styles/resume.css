@@ -34,7 +34,7 @@
 .c-resume__block {
 	padding: 2rem 2rem 1rem;
 	margin-bottom: 1rem;
-	background-color: color-mod(var(--color-primary) a(30%));
+	background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
 
 	& .o-grid {
 		& .c-resume__list {
@@ -327,7 +327,7 @@
 .theme-light {
 	& .c-resume__title,
 	& .c-resume__block {
-		background-color: color-mod(var(--color-secondary) a(7%));
+		background-color: color-mix(in srgb, var(--color-secondary) 7%, transparent);
 	}
 }
 

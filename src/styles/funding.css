@@ -17,7 +17,7 @@
 	z-index: 100;
 	margin: auto;
 	overflow: visible;
-	filter: drop-shadow(0 0 1.5rem color-mod(var(--color-primary) a(70%)));
+	filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-primary) 70%, transparent));
 
 	& path {
 		transition: fill var(--timing) var(--easing);
@@ -47,7 +47,7 @@
 		height: 100%;
 		display: block;
 		margin: 0;
-		filter: drop-shadow(0 0 1.5rem color-mod(var(--color-primary) a(70%)));
+		filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-primary) 70%, transparent));
 	}
 
 	& small {
@@ -157,7 +157,7 @@
 	}
 
 	& .c-funding__knob {
-		filter: drop-shadow(0 0 1.5rem color-mod(var(--color-secondary) a(70%)));
+		filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-secondary) 70%, transparent));
 	}
 
 	& .c-funding__trigger text {
