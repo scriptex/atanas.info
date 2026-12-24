@@ -73,7 +73,7 @@ export const getStaticProps: GetStaticProps<PortfolioOpenSourceProjectPageData> 
 	}
 });
 
-export const getStaticPaths = async (): Promise<StaticPaths> => {
+export const getStaticPaths = (): StaticPaths => {
 	const posts = getAllPosts('src/data/open-source-projects', ['slug']);
 
 	return {

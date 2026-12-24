@@ -38,7 +38,7 @@ export const getPostBySlug = (folder: string, slug: string, fields: string[] = [
 			items[field] = markdownToHtml(content);
 		}
 
-		if (typeof data[field] !== 'undefined') {
+		if (data[field] !== undefined) {
 			items[field] = data[field];
 		}
 	});

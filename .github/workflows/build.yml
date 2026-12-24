@@ -16,7 +16,7 @@ jobs:
             - name: Build
               run: |
                   node -v
-                  yarn
+                  yarn --frozen-lockfile
                   yarn time
                   yarn tsc
                   yarn prettier

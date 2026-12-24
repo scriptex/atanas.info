@@ -57,7 +57,7 @@ for (const name of CAMEL_CASE_ELEMENTS) {
 	}
 
 	// Opening tag <lineargradient ...> and closing tag </lineargradient>.
-	const open = new RegExp(`<${lower}(?=[\\s/>])`, 'g');
+	const open = new RegExp(String.raw`<${lower}(?=[\s/>])`, 'g');
 	const close = new RegExp(`</${lower}>`, 'g');
 
 	sprite = sprite.replace(open, match => {

@@ -179,7 +179,9 @@
 		background: transparent;
 		border-radius: 50%;
 		box-shadow: none;
-		transition: all 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+		transition:
+			color 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045),
+			background-color 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045);
 
 		&.active {
 			color: var(--color-secondary);

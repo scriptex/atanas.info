@@ -160,7 +160,7 @@ export const getListenBrainzInsights = async (): Promise<ListenBrainzInsights> =
 			totalAlbums,
 			totalArtists,
 			totalReleases,
-			updated: new Date().getTime(),
+			updated: Date.now(),
 			username: USER
 		};
 
@@ -178,7 +178,7 @@ export const getListenBrainzInsights = async (): Promise<ListenBrainzInsights> =
 			totalAlbums: null,
 			totalArtists: null,
 			totalReleases: null,
-			updated: new Date().getTime(),
+			updated: Date.now(),
 			username: USER
 		};
 

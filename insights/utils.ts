@@ -64,7 +64,7 @@ export const getContributions = async (url = 'https://github.com/scriptex'): Pro
 						...data,
 						[date]: {
 							color: $(rect).attr('fill'),
-							count: parseInt($(rect).text()[0], 10)
+							count: Number.parseInt($(rect).text()[0], 10)
 						}
 					};
 				}, {});

@@ -4,6 +4,7 @@ exports[`ExternalLink component Should render the ExternalLink component 1`] = `
 <DocumentFragment>
   <a>
     <svg
+      aria-hidden="true"
       class="c-svg-external-link"
     >
       <use
@@ -24,6 +25,7 @@ exports[`Unknown component Should render the Unknown component 1`] = `
     target="_blank"
   >
     <svg
+      aria-hidden="true"
       class="c-svg-external-link"
     >
       <use

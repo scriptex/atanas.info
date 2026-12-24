@@ -52,7 +52,7 @@ export const EmptyPage: FC<Readonly<Props>> = ({ children, funding, partners }: 
 			<Lines />
 
 			<div className="o-shell o-shell--flex">
-				<svg height={500} viewBox="0 0 837 1045" width={380}>
+				<svg aria-hidden="true" height={500} viewBox="0 0 837 1045" width={380}>
 					<g fill="none" fillRule="evenodd" stroke="none" strokeWidth="1">
 						{iconData.map(options => (
 							<path key={options.index} {...options} />

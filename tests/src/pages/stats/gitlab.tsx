@@ -87,7 +87,7 @@ it('Test the GitlabStats page with fake timers', async () => {
 
 	const { asFragment } = await test(GitlabStatsComponent);
 
-	await act(async () => jest.runOnlyPendingTimers());
+	await act(() => jest.runOnlyPendingTimers());
 
 	expect(asFragment()).toMatchSnapshot();
 });

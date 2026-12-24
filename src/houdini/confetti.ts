@@ -14,9 +14,9 @@ registerPaint(
 		) {
 			const amount = Number(props.get('--confetti-amount')!);
 			const minLength = 3;
-			const maxLength = minLength + parseInt(props.get('--confetti-length')!);
+			const maxLength = minLength + Number.parseInt(props.get('--confetti-length')!);
 			const minWeight = 1;
-			const maxWeight = minWeight + parseInt(props.get('--confetti-weight')!);
+			const maxWeight = minWeight + Number.parseInt(props.get('--confetti-weight')!);
 
 			for (let i = 0; i < amount; i++) {
 				const x = Math.random() * width;

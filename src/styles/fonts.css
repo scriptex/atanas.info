@@ -10,12 +10,14 @@
 		url('/fonts/fontello.svg?73938081#fontello') format('svg');
 	font-weight: normal;
 	font-style: normal;
+	font-display: block;
 }
 
 @media screen and (-webkit-min-device-pixel-ratio: 0) {
 	@font-face {
 		font-family: 'fontello';
 		src: url('/fonts/fontello.svg?73938081#fontello') format('svg');
+		font-display: block;
 	}
 }
 

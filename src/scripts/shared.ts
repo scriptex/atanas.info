@@ -104,7 +104,9 @@ export const usePagination = <T>(data: T[], size = 10): PaginationData<T> => {
 
 	const items = useMemo(
 		() =>
-			[...Array(Math.ceil(mappedData.length / size))].map((_, i) => mappedData.slice(size * i, size + size * i)),
+			[...new Array(Math.ceil(mappedData.length / size))].map((_, i) =>
+				mappedData.slice(size * i, size + size * i)
+			),
 		[mappedData, size]
 	);
 
@@ -130,7 +132,7 @@ export const useCurrentPageParam = (): number => {
 
 		const pageToNumber = Number(pageFromParams);
 
-		if (isNaN(Number(pageToNumber))) {
+		if (Number.isNaN(Number(pageToNumber))) {
 			return 1;
 		}
 

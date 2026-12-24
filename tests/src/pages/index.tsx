@@ -19,7 +19,7 @@ it('Should test the Home page', async () => {
 
 	expect(asFragment()).toMatchSnapshot();
 
-	await act(async () => jest.runOnlyPendingTimers());
+	await act(() => jest.runOnlyPendingTimers());
 
 	expect(asFragment()).toMatchSnapshot();
 });

@@ -100,7 +100,7 @@ const registerMutationObserver = (element: HTMLDivElement | null): MutationObser
 
 						item.setAttribute('title', title);
 
-						tooltip.parentNode?.removeChild(tooltip);
+						tooltip.remove();
 					}
 				}
 
@@ -289,7 +289,7 @@ export const GithubStats: FC<Readonly<InferGetStaticPropsType<typeof getStaticPr
 
 						<div className="c-section__entry">
 							<small className="c-section__stamp">
-								Last updated: {formatDate(updated ?? new Date().getTime(), 'dd MMM yyyy HH:mm:ss')} UTC
+								Last updated: {updated === null ? '—' : formatDate(updated, 'dd MMM yyyy HH:mm:ss')} UTC
 							</small>
 
 							<div className="o-shell" ref={calendarRef}>

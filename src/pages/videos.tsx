@@ -59,7 +59,9 @@ export const Videos: FC<InferGetStaticPropsType<typeof getStaticProps>> = ({ dat
 										preload="metadata"
 										src={video.url.replace('.mov', '.mp4')}
 										title={video.title}
-									/> // NOSONAR
+									>
+										<track kind="captions" />
+									</video>
 								)}
 							</div>
 						);

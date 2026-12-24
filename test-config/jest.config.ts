@@ -55,7 +55,7 @@ const config: Config.InitialOptions = {
 	preset: 'ts-jest',
 	setupFiles: ['jest-canvas-mock', '<rootDir>/test-config/index.ts'],
 	testPathIgnorePatterns: [],
-	testRegex: '(/tests/.*|(\\.|/)(test|spec))\\.[jt]sx?$',
+	testRegex: String.raw`(/tests/.*|(\.|/)(test|spec))\.[jt]sx?$`,
 	transform: {
 		'^.+\\.tsx?$': [
 			'ts-jest',

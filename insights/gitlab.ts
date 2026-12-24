@@ -40,9 +40,9 @@ export const getCalendar = async (): Promise<Record<string, number>> => {
 		// eslint-disable-next-line no-useless-assignment
 		let result = undefined;
 
-		if (typeof value1 === 'undefined') {
+		if (value1 === undefined) {
 			result = value2;
-		} else if (typeof value2 === 'undefined') {
+		} else if (value2 === undefined) {
 			result = value1;
 		} else {
 			result = value1 + value2;
@@ -108,7 +108,7 @@ export const getGitlabInsights = async (): Promise<GitlabInsights> => {
 				updatedAt: new Date().toISOString()
 			},
 			repositories,
-			updated: new Date().getTime()
+			updated: Date.now()
 		};
 
 		await saveInsights(result, 'Gitlab');
@@ -122,7 +122,7 @@ export const getGitlabInsights = async (): Promise<GitlabInsights> => {
 			error: true,
 			general: null,
 			repositories: null,
-			updated: new Date().getTime()
+			updated: Date.now()
 		};
 
 		await saveInsights(result, 'Gitlab');

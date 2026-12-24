@@ -30,6 +30,40 @@ const SocialMusicCarousel: FC<Readonly<Props>> = ({ condition, data, period }: P
 		</div>
 	) : null;
 
+const renderPlayStatus = (item: LastFMRecentTrack) => {
+	if (item['@attr']?.nowplaying) {
+		return <strong>Now playing</strong>;
+	}
+
+	if (item.date?.uts) {
+		return <strong>{formatDistance(new UTCDate(), new UTCDate(Number(item.date.uts) * 1000))} ago</strong>;
+	}
+
+	return null;
+};
+
+const renderRecentTracks = (loading: boolean, error: boolean, tracks: CarouselItem[]) => {
+	if (loading && tracks.length === 0) {
+		return <Loader />;
+	}
+
+	if (error) {
+		return <p className="c-recent-tracks__error">Error fetching recent tracks.</p>;
+	}
+
+	if (tracks.length === 0) {
+		return <p className="c-recent-tracks__empty">No recent tracks to show.</p>;
+	}
+
+	return (
+		<>
+			<Carousel items={tracks} />
+
+			{loading && <Loader />}
+		</>
+	);
+};
+
 const toCarouselItems = (data: LastFMRecentTrack[]) =>
 	data
 		.slice(0, 30)
@@ -41,18 +75,14 @@ const toCarouselItems = (data: LastFMRecentTrack[]) =>
 						{item.artist['#text']} - {item.name}
 					</span>
 
-					{item['@attr']?.nowplaying ? (
-						<strong>Now playing</strong>
-					) : item.date?.uts ? (
-						<strong>{formatDistance(new UTCDate(), new UTCDate(Number(item.date.uts) * 1000))} ago</strong>
-					) : null}
+					{renderPlayStatus(item)}
 				</>
 			),
 			image: item.image.at(-1)?.['#text'] ?? ''
 		}))
 		.reduce(
 			(result: CarouselItem[], item: CarouselItem) =>
-				result.find(el => el.alt === item.alt) ? result : [...result, item],
+				result.some(el => el.alt === item.alt) ? result : [...result, item],
 			[]
 		);
 
@@ -137,18 +167,7 @@ export const SocialMusic: FC<Readonly<{ data: LastFMInsights }>> = ({ data }) =>
 						<div className="o-grid__item xs-12 c-recent-tracks">
 							<h3>Recent tracks:</h3>
 
-							{recentTracksLoading && recentTracks.length === 0 ? (
-								<Loader />
-							) : recentTracksError ? (
-								<p className="c-recent-tracks__error">Error fetching recent tracks.</p>
-							) : recentTracks.length === 0 ? (
-								<p className="c-recent-tracks__empty">No recent tracks to show.</p>
-							) : (
-								<>
-									<Carousel items={recentTracks} />
-									{recentTracksLoading && <Loader />}
-								</>
-							)}
+							{renderRecentTracks(recentTracksLoading, recentTracksError, recentTracks)}
 						</div>
 					</div>
 				</div>

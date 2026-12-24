@@ -20,10 +20,10 @@ const fetchProject = async (repo: string, branch = 'master', file = 'README.md')
 };
 
 const saveProject = (data: string, path: string, message: string): void => {
-	data = data.replace(/\(http:\/\//gi, '(https://');
-	data = data.replace(/```sh/gi, '```bash');
-	data = data.replace(/alt="">/g, 'alt="" />');
-	data = data.replace(/<br>/g, '<br/>');
+	data = data.replaceAll(/\(http:\/\//gi, '(https://');
+	data = data.replaceAll(/```sh/gi, '```bash');
+	data = data.replaceAll('alt="">', 'alt="" />');
+	data = data.replaceAll('<br>', '<br/>');
 
 	if (existsSync(path)) {
 		unlinkSync(path);
@@ -76,7 +76,7 @@ const createProjectsIndex = (projects: Project[]) => {
 					saveProject(data, path, 'atanas.info: Saved open source project ' + name);
 				})
 				.catch((err: Error) => {
-					log('atanas.info: Failed fetching open source project ' + project + '. Error is: ' + err);
+					log('atanas.info: Failed fetching open source project ' + project.name + '. Error is: ' + err);
 				});
 		}
 	} catch (e: unknown) {

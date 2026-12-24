@@ -39,7 +39,7 @@ export const Funding: FC<Readonly<Props>> = ({ data }) => {
 
 			<button className="c-funding__backdrop" onClick={() => setOpen(false)} />
 
-			<svg className="c-funding__knob" ref={knob} viewBox="-100 -100 700 700">
+			<svg aria-hidden="true" className="c-funding__knob" ref={knob} viewBox="-100 -100 700 700">
 				<g>
 					{data.map((network: FundingNetworkType) => (
 						<FundingNetwork key={network.index} {...network} />

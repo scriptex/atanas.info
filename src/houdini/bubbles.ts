@@ -77,7 +77,7 @@ registerPaint(
 					return props.get(prop)!.toString().trim();
 				}
 
-				return parseInt(props.get(prop)!.toString(), 10);
+				return Number.parseInt(props.get(prop)!.toString(), 10);
 			});
 		}
 
@@ -128,7 +128,7 @@ registerPaint(
 		}
 
 		private normalize(val: number, fallback: number): number {
-			return isNaN(val) ? fallback : val;
+			return Number.isNaN(val) ? fallback : val;
 		}
 	}
 );

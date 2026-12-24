@@ -20,7 +20,7 @@ const INLINE_SPRITE_ICONS = ['svg-parcel', 'svg-posthtml', 'svg-vuepress'];
 const sprite = readFileSync('public/sprite.svg', 'utf8');
 
 const symbols = INLINE_SPRITE_ICONS.map(id => {
-	const match = sprite.match(new RegExp(`<symbol\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?</symbol>`));
+	const match = sprite.match(new RegExp(String.raw`<symbol\b[^>]*\bid="${id}"[^>]*>[\s\S]*?</symbol>`));
 
 	if (!match) {
 		throw new Error(`inline-sprite: symbol "${id}" not found in public/sprite.svg (run "yarn svg" first)`);

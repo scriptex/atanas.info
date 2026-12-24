@@ -11,6 +11,7 @@ exports[`Videos component Should render the Videos component 1`] = `
       title="Back to homepage"
     >
       <svg
+        aria-hidden="true"
         class="c-svg-logo"
       >
         <use
@@ -36,6 +37,7 @@ exports[`Videos component Should render the Videos component 1`] = `
         type="button"
       >
         <svg
+          aria-hidden="true"
           height="144"
           viewBox="0 0 189 144"
           width="189"
@@ -646,7 +648,11 @@ exports[`Videos component Should render the Videos component 1`] = `
               preload="metadata"
               src="https://example.com/videos/1"
               title="Video 1 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
           <div
             class="c-section__frame c-section__frame--c-section__frame-video"
@@ -663,7 +669,11 @@ exports[`Videos component Should render the Videos component 1`] = `
               preload="metadata"
               src="https://example.com/videos/2"
               title="Video 2 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
         </div>
         <div
@@ -692,6 +702,7 @@ exports[`Videos component Should render the Videos component 1`] = `
                 type="button"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -714,6 +725,7 @@ exports[`Videos component Should render the Videos component 1`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -727,6 +739,7 @@ exports[`Videos component Should render the Videos component 1`] = `
                   Braintrust
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -743,6 +756,7 @@ exports[`Videos component Should render the Videos component 1`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -756,6 +770,7 @@ exports[`Videos component Should render the Videos component 1`] = `
                   Toptal
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -1124,6 +1139,7 @@ exports[`Videos component Should render the Videos component 1`] = `
         >
           MIT license
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -1139,6 +1155,7 @@ exports[`Videos component Should render the Videos component 1`] = `
         >
           on Github
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -1164,6 +1181,7 @@ exports[`Videos component Should render the Videos component 1`] = `
           class="c-funding__backdrop"
         />
         <svg
+          aria-hidden="true"
           class="c-funding__knob"
           viewBox="-100 -100 700 700"
         >
@@ -1265,6 +1283,7 @@ exports[`Videos component Should render the Videos component 1`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -1289,6 +1308,7 @@ exports[`Videos component Should render the Videos component 1`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -1334,6 +1354,7 @@ exports[`Videos component Should render the Videos component 1`] = `
             >
               Apply to Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -1367,6 +1388,7 @@ exports[`Videos component Should render the Videos component 1`] = `
             >
               Hire top talent
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -1400,6 +1422,7 @@ exports[`Videos component Should render the Videos component 1`] = `
             >
               Hire on Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -1426,6 +1449,7 @@ exports[`Videos component Should render the Videos component 2`] = `
       title="Back to homepage"
     >
       <svg
+        aria-hidden="true"
         class="c-svg-logo"
       >
         <use
@@ -1451,6 +1475,7 @@ exports[`Videos component Should render the Videos component 2`] = `
         type="button"
       >
         <svg
+          aria-hidden="true"
           height="144"
           viewBox="0 0 189 144"
           width="189"
@@ -2061,7 +2086,11 @@ exports[`Videos component Should render the Videos component 2`] = `
               preload="metadata"
               src="https://example.com/videos/1"
               title="Video 1 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
           <div
             class="c-section__frame c-section__frame--c-section__frame-video"
@@ -2078,7 +2107,11 @@ exports[`Videos component Should render the Videos component 2`] = `
               preload="metadata"
               src="https://example.com/videos/2"
               title="Video 2 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
         </div>
         <div
@@ -2107,6 +2140,7 @@ exports[`Videos component Should render the Videos component 2`] = `
                 type="button"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -2129,6 +2163,7 @@ exports[`Videos component Should render the Videos component 2`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -2142,6 +2177,7 @@ exports[`Videos component Should render the Videos component 2`] = `
                   Braintrust
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -2158,6 +2194,7 @@ exports[`Videos component Should render the Videos component 2`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -2171,6 +2208,7 @@ exports[`Videos component Should render the Videos component 2`] = `
                   Toptal
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -2539,6 +2577,7 @@ exports[`Videos component Should render the Videos component 2`] = `
         >
           MIT license
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -2554,6 +2593,7 @@ exports[`Videos component Should render the Videos component 2`] = `
         >
           on Github
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -2579,6 +2619,7 @@ exports[`Videos component Should render the Videos component 2`] = `
           class="c-funding__backdrop"
         />
         <svg
+          aria-hidden="true"
           class="c-funding__knob"
           viewBox="-100 -100 700 700"
         >
@@ -2680,6 +2721,7 @@ exports[`Videos component Should render the Videos component 2`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -2704,6 +2746,7 @@ exports[`Videos component Should render the Videos component 2`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -2749,6 +2792,7 @@ exports[`Videos component Should render the Videos component 2`] = `
             >
               Apply to Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -2782,6 +2826,7 @@ exports[`Videos component Should render the Videos component 2`] = `
             >
               Hire top talent
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -2815,6 +2860,7 @@ exports[`Videos component Should render the Videos component 2`] = `
             >
               Hire on Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -2841,6 +2887,7 @@ exports[`Videos component Should render the Videos component 3`] = `
       title="Back to homepage"
     >
       <svg
+        aria-hidden="true"
         class="c-svg-logo"
       >
         <use
@@ -2866,6 +2913,7 @@ exports[`Videos component Should render the Videos component 3`] = `
         type="button"
       >
         <svg
+          aria-hidden="true"
           height="144"
           viewBox="0 0 189 144"
           width="189"
@@ -3476,7 +3524,11 @@ exports[`Videos component Should render the Videos component 3`] = `
               preload="metadata"
               src="https://example.com/videos/1"
               title="Video 1 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
           <div
             class="c-section__frame c-section__frame--c-section__frame-video"
@@ -3493,7 +3545,11 @@ exports[`Videos component Should render the Videos component 3`] = `
               preload="metadata"
               src="https://example.com/videos/2"
               title="Video 2 Title"
-            />
+            >
+              <track
+                kind="captions"
+              />
+            </video>
           </div>
         </div>
         <div
@@ -3522,6 +3578,7 @@ exports[`Videos component Should render the Videos component 3`] = `
                 type="button"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -3544,6 +3601,7 @@ exports[`Videos component Should render the Videos component 3`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -3557,6 +3615,7 @@ exports[`Videos component Should render the Videos component 3`] = `
                   Braintrust
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -3573,6 +3632,7 @@ exports[`Videos component Should render the Videos component 3`] = `
                 target="_blank"
               >
                 <svg
+                  aria-hidden="true"
                   class="c-section__actions-icon"
                 >
                   <use
@@ -3586,6 +3646,7 @@ exports[`Videos component Should render the Videos component 3`] = `
                   Toptal
                 </strong>
                 <svg
+                  aria-hidden="true"
                   class="c-svg-external-link"
                 >
                   <use
@@ -3954,6 +4015,7 @@ exports[`Videos component Should render the Videos component 3`] = `
         >
           MIT license
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -3969,6 +4031,7 @@ exports[`Videos component Should render the Videos component 3`] = `
         >
           on Github
           <svg
+            aria-hidden="true"
             class="c-svg-external-link"
           >
             <use
@@ -3994,6 +4057,7 @@ exports[`Videos component Should render the Videos component 3`] = `
           class="c-funding__backdrop"
         />
         <svg
+          aria-hidden="true"
           class="c-funding__knob"
           viewBox="-100 -100 700 700"
         >
@@ -4095,6 +4159,7 @@ exports[`Videos component Should render the Videos component 3`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -4119,6 +4184,7 @@ exports[`Videos component Should render the Videos component 3`] = `
             type="button"
           >
             <svg
+              aria-hidden="true"
               class="c-funding__crypto-icon"
             >
               <use
@@ -4164,6 +4230,7 @@ exports[`Videos component Should render the Videos component 3`] = `
             >
               Apply to Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -4197,6 +4264,7 @@ exports[`Videos component Should render the Videos component 3`] = `
             >
               Hire top talent
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
@@ -4230,6 +4298,7 @@ exports[`Videos component Should render the Videos component 3`] = `
             >
               Hire on Braintrust
               <svg
+                aria-hidden="true"
                 class="c-svg-external-link"
               >
                 <use
