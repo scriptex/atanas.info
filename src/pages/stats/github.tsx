@@ -123,7 +123,7 @@ const GithubCalendar: FC<Props> = ({ data, error, loading }: Props) => {
 		import('gitlab-calendar')
 			.then(({ GitlabCalendar }) => {
 				if (calendarPlaceholder.current && !!data.days) {
-					new GitlabCalendar(
+					return new GitlabCalendar(
 						calendarPlaceholder.current,
 						data.days.reduce(
 							(result, item) => ({
@@ -143,6 +143,8 @@ const GithubCalendar: FC<Props> = ({ data, error, loading }: Props) => {
 						}
 					);
 				}
+
+				return null;
 			})
 			.catch(console.error);
 	}, [data.days]);

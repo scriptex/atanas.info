@@ -88,4 +88,7 @@ const createProjectsIndex = (projects: Project[]) => {
 	}
 
 	process.exit();
-})();
+})().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

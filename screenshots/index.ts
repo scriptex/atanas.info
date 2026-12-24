@@ -160,4 +160,7 @@ async function createScreenshots(allPages: WebProject[]): Promise<void> {
 
 (async () => {
 	await createScreenshots(projects);
-})();
+})().catch((error: unknown) => {
+	console.error(error);
+	process.exit(1);
+});

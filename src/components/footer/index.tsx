@@ -20,7 +20,7 @@ type Props = {
 
 export const Footer: FC<Readonly<Props>> = ({ funding }) => {
 	useEffect(() => {
-		import('scriptex-socials');
+		import('scriptex-socials').catch(console.error);
 	}, []);
 
 	return (
