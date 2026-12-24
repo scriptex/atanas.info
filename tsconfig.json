@@ -1,12 +1,10 @@
 {
 	"compilerOptions": {
 		"allowJs": false,
-		"allowSyntheticDefaultImports": true,
-		"alwaysStrict": true,
+
 		"checkJs": false,
 		"declaration": false,
 		"emitDecoratorMetadata": true,
-		"esModuleInterop": true,
 		"experimentalDecorators": true,
 		"forceConsistentCasingInFileNames": true,
 		"importHelpers": true,
@@ -23,7 +21,6 @@
 		"noImplicitAny": true,
 		"noImplicitReturns": true,
 		"noImplicitThis": true,
-		"noStrictGenericChecks": false,
 		"paths": {
 			"@test-config/*": ["./test-config/*"],
 			"@components": ["./src/components"],
