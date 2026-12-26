@@ -4982,19 +4982,6 @@ cheerio@1.0.0:
     undici "^6.19.5"
     whatwg-mimetype "^4.0.0"
 
-cheerio@1.0.0-rc.12:
-  version "1.0.0-rc.12"
-  resolved "https://registry.yarnpkg.com/cheerio/-/cheerio-1.0.0-rc.12.tgz#788bf7466506b1c6bf5fae51d24a2c4d62e47683"
-  integrity sha512-VqR8m68vM46BNnuZ5NtnGBKIE/DfN0cRIzg9n40EIq9NOv90ayxLBXA8fXC5gquFRGJSTRqBq25Jt2ECLR431Q==
-  dependencies:
-    cheerio-select "^2.1.0"
-    dom-serializer "^2.0.0"
-    domhandler "^5.0.3"
-    domutils "^3.0.1"
-    htmlparser2 "^8.0.1"
-    parse5 "^7.0.0"
-    parse5-htmlparser2-tree-adapter "^7.0.0"
-
 cheerio@1.2.0, cheerio@^1.0.0-rc.12, cheerio@^1.2.0:
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/cheerio/-/cheerio-1.2.0.tgz#f23b777c49021ead7475dcf3390d3535a7f896d6"
@@ -5153,7 +5140,7 @@ commander@^11.1.0:
   resolved "https://registry.yarnpkg.com/commander/-/commander-11.1.0.tgz#62fdce76006a68e5c1ab3314dc92e800eb83d906"
   integrity sha512-yPVavfyCcRhmorC7rWlkHn15b4wDVgVmBA7kV4QVBsF7kv/9TKJAbAXVTxvTnwP8HHKjRCJDClKbciiYS7p0DQ==
 
-commander@^12.0.0, commander@^12.1.0:
+commander@^12.1.0:
   version "12.1.0"
   resolved "https://registry.yarnpkg.com/commander/-/commander-12.1.0.tgz#01423b36f501259fdaac4d0e4d60c96c991585d3"
   integrity sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==
@@ -7375,16 +7362,6 @@ htmlparser2@^7.1.1:
     domhandler "^4.2.2"
     domutils "^2.8.0"
     entities "^3.0.1"
-
-htmlparser2@^8.0.1:
-  version "8.0.2"
-  resolved "https://registry.yarnpkg.com/htmlparser2/-/htmlparser2-8.0.2.tgz#f002151705b383e62433b5cf466f5b716edaec21"
-  integrity sha512-GYdjWKDkbRLkZ5geuHs5NY1puJ+PXwP7+fHPRz06Eirsb9ugf6d8kkXav6ADhcODhFFPMIXyxkxSuMf3D6NCFA==
-  dependencies:
-    domelementtype "^2.3.0"
-    domhandler "^5.0.3"
-    domutils "^3.0.1"
-    entities "^4.4.0"
 
 htmlparser2@^9.1.0:
   version "9.1.0"
@@ -12370,14 +12347,14 @@ svg-parser@^2.0.4:
   resolved "https://registry.yarnpkg.com/svg-parser/-/svg-parser-2.1.0.tgz#f808c50953207b230fea6200d866697af61617a4"
   integrity sha512-bwLf38YmY+TDYHJw1Ex0Co8c4yeXuJAo8YnXGZrscxrvYoVVIvLeniEkV1Ks/54VteMnL4FtyN1+P+TZJdUPmQ==
 
-svg-symbol-sprite@1.5.2:
-  version "1.5.2"
-  resolved "https://registry.yarnpkg.com/svg-symbol-sprite/-/svg-symbol-sprite-1.5.2.tgz#6bd6b23dbf968ecea0a056cdab1cac5a284afc9b"
-  integrity sha512-+1CI0XbDsfArMD015I+noC+YgRXozxj6MTJ+nVl+Z73cor+2YyD97APC57y4vRgqXgwgTW9mVmdaFqu29yve6w==
+svg-symbol-sprite@1.6.0:
+  version "1.6.0"
+  resolved "https://registry.yarnpkg.com/svg-symbol-sprite/-/svg-symbol-sprite-1.6.0.tgz#45107c5c5017e7fcba9f7bbd9a0303c91d402dc0"
+  integrity sha512-u74YCwhcqs8FsUFy6hc51bNH8wGZxidGAUAhAlX+6BCEhAsKl0izSu2UPLtXMtkRoC8jni40+qTAXH2at5lpug==
   dependencies:
-    cheerio "1.0.0-rc.12"
-    commander "^12.0.0"
-    svgo "^3.0.0"
+    cheerio "1.2.0"
+    commander "15.1.0"
+    svgo "^4.0.0"
 
 svg64@2.1.0:
   version "2.1.0"
@@ -12403,7 +12380,7 @@ svgo-viewbox@3.0.0:
     svgo "3.0.2"
     svgo-add-viewbox "3.0.0"
 
-svgo@3.0.2, svgo@4.1.0, svgo@>=4.1.0, svgo@^2.7.0, svgo@^3.0.0, svgo@^3.0.2, svgo@^4.0.0, svgo@^4.0.1, svgo@^4.1.0:
+svgo@3.0.2, svgo@4.1.0, svgo@>=4.1.0, svgo@^2.7.0, svgo@^3.0.2, svgo@^4.0.0, svgo@^4.0.1, svgo@^4.1.0:
   version "4.1.0"
   resolved "https://registry.yarnpkg.com/svgo/-/svgo-4.1.0.tgz#c977eb69640ef232a5e8236a5a327ed8c9d52853"
   integrity sha512-bkxnTg1kSU0guhIBmibA6UUhrQmPVA1XsQLN+ylCd+UWzbnLkySOcXpyk1mrl05f+pcaCx2eHb+sp6BgMZWX+Q==
